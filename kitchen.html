@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128234702"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128234929"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -111,6 +111,23 @@ dialog#doneDlg{border-radius:22px;box-shadow:0 24px 70px rgba(16,24,40,.3)}
 .dgroup{min-width:0;min-height:0;padding:4px 10px;border-radius:10px}
 .dgroup .dg-title{font-size:15px;margin:0}.dg-start{font-size:11px}
 @media(max-width:700px){.tfloor{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 지금 조리할 주문서는 크게, 지난(조리 완료) 주문서는 아주 작게 */
+#pending{grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+#pending .card{padding:18px 20px;border-width:3px}
+#pending .t-head{font-size:36px}#pending .t-sub{font-size:17px}
+#pending .t-item{font-size:30px;margin-top:14px!important}
+#pending .t-special{font-size:27px!important}#pending .t-flag{font-size:19px}
+#pending .t-served{font-size:19px}#pending .t-memo{font-size:22px}
+.kdonewrap{grid-template-columns:1fr!important;gap:8px}
+.kcard{padding:6px 10px 8px;border-width:2px;border-radius:14px;box-shadow:0 3px 8px rgba(16,24,40,.14)}
+.kcard h1{font-size:14px;margin:0 0 2px}
+.tfloor{max-width:none;gap:6px;margin-top:4px}
+.tcard{min-height:38px;padding:3px 8px;border-radius:8px;border-width:2px;box-shadow:0 2px 0 #cfd7e2}
+.tcard strong{font-size:15px}.tcard small{font-size:10.5px}
+.tcard.has{box-shadow:0 2px 0 #5fb883}
+.dgroup{min-width:72px;min-height:38px;padding:3px 8px;border-radius:8px}.dgroup .dg-title{font-size:14px}.dgroup small{font-size:10.5px}
+.dwrap{gap:6px}
+@media(max-width:900px){.kdonewrap{grid-template-columns:1fr!important}}
 </style>
 <header><strong>주방 주문</strong><div class="hbtns"><span id="status">연결 중…</span>
 <label><input type="checkbox" id="auto"> 새 주문 자동 인쇄</label>
