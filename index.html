@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128212811"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128213610"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -378,6 +378,12 @@ html:not(.order-mode) #lines .qty button{min-height:34px;height:34px}
 #homeSummary{margin:2px 0 6px}
 #homeTip{display:block;width:100%;min-height:48px;margin:0 0 6px;background:#d1fadf;border-color:#6ce9a6;color:#05603a;font-weight:800;font-size:16px;border-radius:14px}
 #homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.tcell{position:relative;display:flex;min-height:0;min-width:0}.tcell>.tcard{flex:1;min-width:0}
+.tcell.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcell .addb{position:absolute;right:8px;bottom:8px;padding:2px 10px;min-height:30px;font-size:12px;font-weight:700;border-radius:8px;background:#fff;border:1.5px solid #8a96a8;color:#344054;box-shadow:0 2px 0 #aab4c3}
+.tcell.split .tcard strong{font-size:24px!important}.tcell.split .tcard{padding:8px!important;font-size:12px}
+.tcell.split .tcard .twho,.tcell.split .tcard .tmins{display:none}
+.tcell.split .tcard .thead{flex-wrap:wrap;gap:2px 6px}.tcell.split .tcard .tmoney{margin-left:0;font-size:12px}.tcell.split .tcard .tparty{flex-wrap:wrap;gap:3px}
 @media(min-width:641px){#homeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#orderHome{flex:1;min-height:0;overflow:auto}}
 /* 카운터: 가게 전체를 큰 사각형으로, 아이패드 화면을 꽉 채움 */
 html:not(.order-mode) #orderHome{max-width:none;margin:0;padding:10px 14px 14px;display:flex;flex-direction:column;overflow:hidden}
@@ -775,12 +781,25 @@ const el=id=>document.getElementById(id);
 const money=cents=>'$'+(cents/100).toFixed(2);
 const storageKey='shin-toe-bul-yi.table-orders.v1';
 // 테이블 9개 + TOGO(포장) 6칸. TOGO는 9번 칸 뒤(index 9~14)에 이어 붙입니다.
-const TABLE_COUNT=9,TOGO_COUNT=12,SLOTS=TABLE_COUNT+TOGO_COUNT;
-const isTogo=i=>i>=TABLE_COUNT;
+// 4~7번 테이블은 필요할 때 A·B 두 자리로 나눠 따로 주문·결제합니다. B 자리는 맨 뒤(21~24번 칸)에 둡니다.
+const TABLE_COUNT=9,TOGO_COUNT=12,SPLIT=[4,5,6,7],B_BASE=TABLE_COUNT+TOGO_COUNT,SLOTS=B_BASE+SPLIT.length;
+const isB=i=>i>=B_BASE;
+const isTogo=i=>i>=TABLE_COUNT&&i<B_BASE;
+const baseNo=i=>isB(i)?SPLIT[i-B_BASE]:i+1;          // 테이블 번호(주방 주문서·결제 기록에 쓰는 번호)
+const slotOfTicket=t=>t.sub==='B'?bSlotOf(t.table):t.table-1;
+const bSlotOf=no=>{const k=SPLIT.indexOf(no);return k<0?-1:B_BASE+k;};
+const subOf=i=>isB(i)?'B':'';
+const slotUsed=i=>orders[i].size>0||parties[i]>0||!!opened[i];
+// 나뉜 테이블은 4A·4B로, 아니면 그냥 4번으로 부릅니다.
+const splitOn=no=>{const b=bSlotOf(no);return b>=0&&(slotUsed(b)||slotUsed(no-1));};
+const splitNow=no=>{const b=bSlotOf(no);return b>=0&&slotUsed(b);};
+const partName=(no,sub)=>no>TABLE_COUNT?'TOGO':(SPLIT.includes(no)&&(sub==='B'||splitNow(no))?no+(sub==='B'?'B':'A'):no+'번');
+const ticketIs=(t,i)=>t.table===baseNo(i)&&((t.sub==='B')===isB(i));
 const tableLabel=n=>n<=TABLE_COUNT?n+'번':'TOGO '+(n-TABLE_COUNT);
 // TOGO는 슬롯 번호 대신 '영업일마다 1번부터' 이어지는 주문 번호(#1, #2 …)로 부릅니다.
-const slotLabel=i=>isTogo(i)?'TOGO'+(togos[i]&&togos[i].no?' #'+togos[i].no:' '+(i-TABLE_COUNT+1)):(i+1)+'번';
-const recLabel=rec=>rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:''):rec.table+'번';
+const slotLabel=i=>isTogo(i)?'TOGO'+(togos[i]&&togos[i].no?' #'+togos[i].no:' '+(i-TABLE_COUNT+1)):partName(baseNo(i),subOf(i));
+const tkNo=t=>t.table+(t.sub||'번');   // 주방 주문서의 테이블 이름: 4번 / 4A / 4B
+const recLabel=rec=>rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:''):(rec.table+(rec.sub?rec.sub:'번'));
 const fmtPickup=hm=>{const m=/^(\d{1,2}):(\d{2})$/.exec(hm||'');if(!m)return '';const h=Number(m[1]);return (h<12?'오전 ':'오후 ')+(h%12||12)+':'+m[2];};
 const orders=Array.from({length:SLOTS},()=>new Map());
 const parties=Array(SLOTS).fill(0);
@@ -829,7 +848,7 @@ function flushPendingCancels(){
 function crossOutOnTicket(i,ko,en,qty){
  const since=opened[i]||'';
  if(!since||typeof kTickets==='undefined'||typeof Sync==='undefined'||!Sync.enabled)return qty;
- const list=[...kTickets.values()].filter(t=>t.table===i+1&&t.raw&&(t.time||'')>=since).sort((a,b)=>a.time<b.time?1:-1);
+ const list=[...kTickets.values()].filter(t=>ticketIs(t,i)&&t.raw&&(t.time||'')>=since).sort((a,b)=>a.time<b.time?1:-1);
  let rest=qty;
  for(const t of list){
   if(rest<=0)break;
@@ -1219,7 +1238,7 @@ function serveAllToggle(){
 function renderCart(){
  const cart=orders[activeTable];
  el('serveAll').textContent=isTogo(activeTable)?'📦 전체 포장됨':'🍽 전체 나감';
- el('orderHeading').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+' 주문':(activeTable+1)+(ORDER_MODE?'번':'번 테이블')+' 주문';
+ el('orderHeading').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+' 주문':slotLabel(activeTable)+(ORDER_MODE||splitNow(baseNo(activeTable))?'':' 테이블')+' 주문';
  renderTables();
  el('lines').replaceChildren();
  for(const [key,line] of cart){
@@ -1312,7 +1331,7 @@ el('manualForm').onsubmit=event=>{
 // 주방에서 손이 바쁠 때 카운터가 대신 '조리 완료'를 눌러 줍니다(주방 화면에도 그대로 반영).
 function finishKitchen(i){
  const since=opened[i]||(togos[i]&&togos[i].since)||'';
- const list=[...kTickets.values()].filter(t=>t.table===i+1&&t.raw&&!t.done&&(t.time||'')>=since);
+ const list=[...kTickets.values()].filter(t=>ticketIs(t,i)&&t.raw&&!t.done&&(t.time||'')>=since);
  const now=new Date().toISOString();
  for(const t of list){
   const next={...t.raw,done:true,doneAt:now};
@@ -1323,10 +1342,10 @@ function finishKitchen(i){
 }
 el('kDoneAll').onclick=()=>{
  const i=activeTable,since=opened[i]||(togos[i]&&togos[i].since)||'';
- if(![...kTickets.values()].some(t=>t.table===i+1&&t.raw&&!t.done&&(t.time||'')>=since))return;
+ if(![...kTickets.values()].some(t=>ticketIs(t,i)&&t.raw&&!t.done&&(t.time||'')>=since))return;
  askConfirm(slotLabel(i)+' 주방 주문을 조리 완료로 처리할까요?',()=>{finishKitchen(i);renderCart();});
 };
-el('clear').onclick=()=>askConfirm(isTogo(activeTable)?slotLabel(activeTable)+' 주문을 모두 비울까요?':(activeTable+1)+'번 테이블 주문을 모두 비울까요?',()=>{
+el('clear').onclick=()=>askConfirm(isTogo(activeTable)?slotLabel(activeTable)+' 주문을 모두 비울까요?':slotLabel(activeTable)+' 주문을 모두 비울까요?',()=>{
  for(const line of orders[activeTable].values())addCancel(activeTable,line,line.sent||0);
  orders[activeTable].clear();parties[activeTable]=0;servers[activeTable]='';opened[activeTable]='';togos[activeTable]=null;riceDismissed.delete(activeTable);
  saveOrders();
@@ -1340,7 +1359,7 @@ el('pay').onclick=()=>{
  el('paidAmount').value=(total/100).toFixed(2);
  buildTipButtons();
  updatePaymentUi();
- el('paymentTitle').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+(togos[activeTable]?.name?' · '+togos[activeTable].name:'')+' 결제':(activeTable+1)+'번 테이블 결제';
+ el('paymentTitle').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+(togos[activeTable]?.name?' · '+togos[activeTable].name:'')+' 결제':slotLabel(activeTable)+' 결제';
  {
   const startedAt=opened[activeTable];
   el('payBizDate').value=bizDay(startedAt||new Date().toISOString());
@@ -1455,7 +1474,7 @@ el('paymentForm').onsubmit=event=>{
  const party=parties[activeTable],server=servers[activeTable],openedAt=opened[activeTable],cancelsBefore=cancels[activeTable],togoBefore=togos[activeTable];
  const typedDay=el('payBizDate').value;
  const bizDate=/^\d{4}-\d{2}-\d{2}$/.test(typedDay)?typedDay:bizDay(openedAt||new Date().toISOString());
- const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),table:activeTable+1,time:new Date().toISOString(),method,amount,subtotal:sub,gratuity,tax,tip,party,bizDate,openedAt,voided:false,items:[...order]};
+ const record={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),table:baseNo(activeTable),sub:subOf(activeTable)||(splitNow(baseNo(activeTable))?'A':''),time:new Date().toISOString(),method,amount,subtotal:sub,gratuity,tax,tip,party,bizDate,openedAt,voided:false,items:[...order]};
  if(server)record.server=server;
  if(togoBefore){record.togo=togoBefore.name||'TOGO';if(togoBefore.no)record.togoNo=togoBefore.no;}
  if(method==='현금'){record.received=received;record.change=change;}
@@ -1475,7 +1494,7 @@ el('paymentForm').onsubmit=event=>{
  lastPaymentId=record.id;
  el('tipLaterRow').hidden=false;
  if(!ORDER_MODE){const b=el('homeTip');b.textContent='💵 '+recLabel(record)+(record.togo&&record.togo!=='TOGO'?' '+record.togo:'')+' 결제 완료 · 팁 입력';b.hidden=false;}
- el('payNotice').textContent=(record.table>TABLE_COUNT?recLabel(record):record.table+'번 테이블')+' 결제 저장 완료.'+(record.table>TABLE_COUNT?' 픽업 대기 목록에 남아 있습니다.':'')+(tip?' 팁 '+money(tip)+'.':'')+(method==='현금'?' 거스름돈 '+money(change)+'.':'')+' 새 주문을 받을 수 있습니다.';
+ el('payNotice').textContent=(record.table>TABLE_COUNT?recLabel(record):record.table+(record.sub||'번')+(record.sub?'':' 테이블'))+' 결제 저장 완료.'+(record.table>TABLE_COUNT?' 픽업 대기 목록에 남아 있습니다.':'')+(tip?' 팁 '+money(tip)+'.':'')+(method==='현금'?' 거스름돈 '+money(change)+'.':'')+' 새 주문을 받을 수 있습니다.';
 };
 // ---------- 결제 기록 · 일일 마감 ----------
 const dayKey=iso=>new Date(iso).toLocaleDateString('en-CA');
@@ -1505,7 +1524,7 @@ function receiptModel(rec){
  m.push({t:'shop',text:'Shin Toe Bul Yi'});
  if(settings.shopAddress)m.push({t:'sub',text:settings.shopAddress});
  if(settings.shopPhone)m.push({t:'sub',text:'Tel '+settings.shopPhone});
- m.push({t:'title',text:rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:'')+(rec.togo&&rec.togo!=='TOGO'?' · '+rec.togo:''):'Table '+rec.table});
+ m.push({t:'title',text:rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:'')+(rec.togo&&rec.togo!=='TOGO'?' · '+rec.togo:''):'Table '+rec.table+(rec.sub||'')});
  m.push({t:'sub',text:when+(rec.party?' · Party of '+rec.party:'')+(rec.server?' · Server: '+rec.server:'')});
  m.push({t:'rule'});
  for(const [key,line] of rec.items){
@@ -1637,7 +1656,7 @@ function pdfFromCanvas(c){
 async function saveReceiptPdf(rec){
  const bytes=pdfFromCanvas(receiptCanvas(rec));
  const d=new Date(rec.time);
- const name='receipt-'+(rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo||''):'table'+rec.table)+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.pdf';
+ const name='receipt-'+(rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo||''):'table'+rec.table+(rec.sub||''))+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.pdf';
  const file=new File([bytes],name,{type:'application/pdf'});
  // 아이패드에서는 공유 창이 열려 '파일에 저장'을 고를 수 있습니다.
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return 'shared';}}catch(e){if(e&&e.name==='AbortError')return 'cancel';}
@@ -2394,7 +2413,7 @@ function showKitchenNotice(ticket,newly,done){
  const cd=ticket.cd||{};
  body.querySelectorAll('.t-item').forEach((p,i)=>{const it=ticket.items[i];if(it&&(cd[it.ko]||done))p.classList.add('knote-done');});
  card.append(bar,body);
- card.onclick=()=>{const i=ticket.table-1;card.remove();if(orders[i]){if(orderView==='table')goHome();openTable(i);}};
+ card.onclick=()=>{const i=slotOfTicket(ticket);card.remove();if(orders[i]){if(orderView==='table')goHome();openTable(i);}};
  box.prepend(card);
  while(box.children.length>4)box.lastChild.remove();
 }
@@ -2404,7 +2423,7 @@ function kitchenState(i){
  if(!since)return '';
  let any=false,open=false,part=false;
  for(const t of kTickets.values()){
-  if(t.table!==i+1||t.time<since)continue;
+  if(!ticketIs(t,i)||t.time<since)continue;
   any=true;if(!t.done)open=true;
   if(!t.done&&t.cd&&Object.keys(t.cd).length)part=true;
  }
@@ -2415,7 +2434,7 @@ function kitchenItemDone(i,line){
  const since=opened[i]||(togos[i]&&togos[i].since)||'';
  if(!since)return false;
  for(const t of kTickets.values()){
-  if(t.table!==i+1||t.time<since)continue;
+  if(!ticketIs(t,i)||t.time<since)continue;
   if(t.cd&&t.cd[line.ko])return true;
   if(t.done&&t.kos&&t.kos.includes(line.ko))return true;   // 주문서 전체를 완료한 경우
  }
@@ -2454,7 +2473,7 @@ function onKitchenTickets(map){
     const becameDone=doneNow&&!(prev&&prev.done);
     if(newly.length||becameDone)kNoticeQueue.push({ticket:t,newly,done:doneNow});
    }
-   kTickets.set(id,{table:t.table,time:t.time||'',done:doneNow,no:t.togo&&t.togo.no,cd:t.cd||null,kos,raw:t});
+   kTickets.set(id,{table:t.table,sub:t.sub||'',time:t.time||'',done:doneNow,no:t.togo&&t.togo.no,cd:t.cd||null,kos,raw:t});
    if(kInit&&!ORDER_MODE&&doneNow&&prev&&!prev.done)fresh.push(t);
   }catch{}
  }
@@ -2464,27 +2483,28 @@ function onKitchenTickets(map){
   const n=kNoticeQueue.shift();
   // 카운터가 테이블 현황 화면이고 다른 창이 열려 있지 않으면 그 테이블 주문 페이지로 바로 이동, 바쁠 땐 팝업으로 알립니다.
   // 카운터에서는 어느 화면이든 그 테이블로 이동합니다. 단, 결제·설정 같은 창이 열려 있을 때는 엉뚱한 테이블에 결제되지 않도록 팝업만 띄웁니다.
-  const idle=!ORDER_MODE&&!document.querySelector('dialog[open]')&&orders[n.ticket.table-1];
+  const idle=!ORDER_MODE&&!document.querySelector('dialog[open]')&&orders[slotOfTicket(n.ticket)];
   if(idle&&!kNoticeQueue.length){
-   const i=n.ticket.table-1;
+   const i=slotOfTicket(n.ticket);
    document.getElementById('kNotices').querySelectorAll('.knote[data-id="'+n.ticket.id+'"]').forEach(x=>x.remove());
    flashNotice((n.done?'✅ 주방 완료 · ':'🍳 주방 완료 · '+n.newly.join(', ')+' · ')+slotLabel(i));
    if(orderView==='table'&&activeTable!==i)goHome();
    openTable(i);
   }else showKitchenNotice(n.ticket,n.newly,n.done);
  }
- if(fresh.length){const t=fresh[fresh.length-1];flashNotice('✅ '+(t.table>TABLE_COUNT?'TOGO'+(t.togo&&t.togo.no?' #'+t.togo.no:''):t.table+'번')+' 조리 완료');}
+ if(fresh.length){const t=fresh[fresh.length-1];flashNotice('✅ '+(t.table>TABLE_COUNT?'TOGO'+(t.togo&&t.togo.no?' #'+t.togo.no:''):tkNo(t))+' 조리 완료');}
  if(typeof orderView!=='undefined'){renderTableHome();updateOrderBar();if(orderView==='table')renderCart();}   // 보고 있는 주문지 줄도 바로 갱신
 }
 const kPill=(state,cls)=>{if(!state)return null;const sp=document.createElement('span');sp.className=cls+' '+state;sp.textContent=state==='done'?'✅ 조리 완료':state==='partial'?'🍳 일부 완료':'🍳 조리 중';return sp;};
 function renderTableHome(){
  let used=0;
- const cards=orders.slice(0,TABLE_COUNT).map((cart,i)=>{
+ const build=i=>{
+  const cart=orders[i];
   const count=[...cart.values()].reduce((sum,line)=>sum+line.quantity,0);
   const occupied=count>0||parties[i]>0;
   if(occupied)used++;
   const card=document.createElement('button');card.type='button';card.className='tcard'+(occupied?' occ':'');
-  const num=document.createElement('strong');num.textContent=(i+1)+'번';
+  const num=document.createElement('strong');num.textContent=slotLabel(i);
   const head=document.createElement('div');head.className='thead';head.append(num);
   const mk=text=>{const span=document.createElement('span');span.textContent=text;return span;};
   const lines=[];
@@ -2510,9 +2530,25 @@ function renderTableHome(){
   }else lines.push(mk('빈 테이블'));
   card.append(head,...lines);
   card.onclick=()=>openTable(i);
-  if(!ORDER_MODE){const pos=COUNTER_POS[i+1];if(pos){card.style.gridColumn=pos[0];card.style.gridRow=pos[1];}}
   return card;
- });
+ };
+ const cards=[];
+ for(let i=0;i<TABLE_COUNT;i++){
+  const no=i+1,bi=bSlotOf(no);
+  let node;
+  if(bi<0)node=build(i);
+  else{
+   node=document.createElement('div');node.className='tcell';
+   const split=slotUsed(bi);
+   node.classList.toggle('split',split);
+   node.append(build(i));
+   if(split)node.append(build(bi));
+   else{const ab=document.createElement('button');ab.type='button';ab.className='addb';ab.textContent='A·B 나누기';ab.setAttribute('aria-label',no+'번 테이블을 A·B로 나누기');ab.onclick=ev=>{ev.stopPropagation();openTable(bi);};node.append(ab);}
+  }
+  if(!ORDER_MODE){const pos=COUNTER_POS[no];if(pos){node.style.gridColumn=pos[0];node.style.gridRow=pos[1];}}
+  else if(bi>=0&&slotUsed(bi))node.style.gridColumn='1 / -1';
+  cards.push(node);
+ }
  el('homeGrid').replaceChildren(...cards);
 
  el('homeSummary').textContent='사용 중 '+used+' / '+TABLE_COUNT+'  ·  테이블을 누르면 주문 화면으로 갑니다';
@@ -2523,7 +2559,7 @@ let togoSort='no';
 try{const v=localStorage.getItem('stby-togo-sort');if(TOGO_SORTS.some(x=>x[0]===v))togoSort=v;}catch{}
 function togoSlotsSorted(){
  const slots=[];
- for(let i=TABLE_COUNT;i<SLOTS;i++)slots.push(i);
+ for(let i=TABLE_COUNT;i<B_BASE;i++)slots.push(i);
  const no=i=>(togos[i]&&togos[i].no)||1000+i;
  const tm=i=>{const m=/^(\d{1,2}):(\d{2})$/.exec((togos[i]&&togos[i].pickup)||'');return m?Number(m[1])*60+Number(m[2]):1e6;};
  if(togoSort==='new')slots.sort((a,b)=>no(b)-no(a));
@@ -2629,7 +2665,7 @@ function startTable(i,count){
 }
 function askGuests(i,edit){
  guestFor=i;guestPick=0;guestEdit=!!edit;
- el('guestTitle').textContent=(i+1)+'번 테이블 · '+(edit?'인원 변경':'몇 분이세요?');
+ el('guestTitle').textContent=slotLabel(i)+(isB(i)?' (나눠 앉음) · ':' 테이블 · ')+(edit?'인원 변경':'몇 분이세요?');
  el('guestSkip').hidden=!!edit;
  el('guestStaffRow').hidden=ORDER_MODE||!!edit;
  if(!ORDER_MODE&&!edit)staffChipsInto(el('guestStaff'));
@@ -2672,7 +2708,7 @@ function updateOrderBar(){
   {const ks=kitchenState(i);el('barReady').textContent=t&&t.ready?'✅ 픽업 준비 완료':ks==='done'?'✅ 조리 완료 · 눌러서 픽업 준비 완료':ks==='partial'?'🍳 일부 완료':ks==='cooking'?'🍳 조리 중':'픽업 준비 완료로 표시';}
   el('barReady').classList.toggle('on',!!(t&&t.ready));
  }else{
- el('barTable').textContent=(i+1)+'번 테이블';
+ el('barTable').textContent=slotLabel(i)+(isB(i)||splitNow(baseNo(i))?'':' 테이블');
  el('barParty').textContent=parties[i]?'👥 '+parties[i]+'명':'👥 인원 입력';
  el('barParty').classList.toggle('need',!parties[i]);
  }
@@ -2683,7 +2719,7 @@ function updateOrderBar(){
 function renderTicket(container,ticket){
  container.replaceChildren();
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
- add((ticket.table>TABLE_COUNT?'🥡 TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:' '+(ticket.table-TABLE_COUNT))+(ticket.togo?.name?' · '+ticket.togo.name:''):ticket.table+'번 테이블')+(ticket.extra?' · 추가 주문':''),'t-head');
+ add((ticket.table>TABLE_COUNT?'🥡 TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:' '+(ticket.table-TABLE_COUNT))+(ticket.togo?.name?' · '+ticket.togo.name:''):tkNo(ticket)+(ticket.sub?'':' 테이블'))+(ticket.extra?' · 추가 주문':''),'t-head');
  add(new Date(ticket.time).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+(ticket.party?' · '+ticket.party+'명':'')+(ticket.staff?' · 주문 '+ticket.staff:'')+(ticket.togo?.pickup?' · ⏰ 픽업 '+fmtPickup(ticket.togo.pickup):''),'t-sub');
  const rule=document.createElement('p');rule.className='t-rule';container.append(rule);
  for(const item of ticket.items){
@@ -2724,7 +2760,7 @@ function deliverTicket(ticket,count,revert){
  const timer=setTimeout(updateTicketWarn,8500);
  Sync.sendTicket(ticket).then(()=>{
   clearTimeout(timer);unacked.delete(ticket.id);saveUnacked();updateTicketWarn();
-  flashNotice('✓ '+(ticket.table>TABLE_COUNT?'TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:''):ticket.table+'번')+' '+count+'개 주방에 전달됨');
+  flashNotice('✓ '+(ticket.table>TABLE_COUNT?'TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:''):tkNo(ticket))+' '+count+'개 주방에 전달됨');
  }).catch(()=>{
   clearTimeout(timer);unacked.delete(ticket.id);saveUnacked();updateTicketWarn();
   revert();flashNotice('주방 전송에 실패했습니다. 다시 눌러 주세요.');
@@ -2786,17 +2822,17 @@ el('sendKitchen').onclick=()=>{
  }
  const cancelList=cancels[tableIndex].map(c=>({...c}));
  if(!items.length&&!cancelList.length)return;
- const ticket={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),table:tableIndex+1,time:new Date().toISOString(),party:parties[tableIndex],seat:opened[tableIndex]||'',staff:servers[tableIndex]||staffLabel(),extra,items,cancels:cancelList,done:false};
+ const ticket={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),table:baseNo(tableIndex),sub:subOf(tableIndex)||(splitNow(baseNo(tableIndex))?'A':''),time:new Date().toISOString(),party:parties[tableIndex],seat:opened[tableIndex]||'',staff:servers[tableIndex]||staffLabel(),extra,items,cancels:cancelList,done:false};
  if(isTogo(tableIndex)&&togos[tableIndex])ticket.togo={name:togos[tableIndex].name,pickup:togos[tableIndex].pickup,no:togos[tableIndex].no};
  for(const line of cart.values())if(!line.d)line.sent=line.quantity;
- kTickets.set(ticket.id,{table:ticket.table,time:ticket.time,done:false,raw:ticket});
+ kTickets.set(ticket.id,{table:ticket.table,sub:ticket.sub||'',time:ticket.time,done:false,raw:ticket});
  cancels[tableIndex]=[];
  saveOrders();renderCart();
  lastTicket=ticket;
  setTimeout(goHome,350);
  const count=items.reduce((sum,item)=>sum+item.qty,0)+cancelList.reduce((sum,c)=>sum+c.qty,0);
  if(Sync.enabled){
-  flashNotice((ticket.table>TABLE_COUNT?'TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:''):ticket.table+'번')+' '+count+'개 전송 중…');
+  flashNotice((ticket.table>TABLE_COUNT?'TOGO'+(ticket.togo?.no?' #'+ticket.togo.no:''):tkNo(ticket))+' '+count+'개 전송 중…');
   deliverTicket(ticket,count,()=>{
    for(const [key,value] of prevSent){const line=orders[tableIndex].get(key);if(line)line.sent=Math.min(value,line.quantity);}
    cancels[tableIndex]=cancelList;
