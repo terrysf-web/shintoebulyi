@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128213958"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128234702"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -21,7 +21,7 @@ main{padding:16px 20px;max-width:1400px;margin:auto}h2{font-size:18px;margin:16p
 .card p{margin:4px 0}.t-head{font-size:22px;font-weight:700}.t-itemact{display:flex;gap:6px;margin:2px 0 4px}.t-donebtn{min-height:38px;padding:2px 16px;border-radius:999px;border:1px solid #fdb022;background:#fffaeb;color:#b54708;font-weight:800;font-size:15px}.t-donebtn.on{background:#12b76a;border-color:#12b76a;color:#fff}.t-undo{min-height:38px;min-width:38px;border-radius:999px;font-size:16px;padding:0}
 .t-cxtag{display:inline-block;background:#d92d20;color:#fff;border-radius:6px;padding:0 8px;font-size:14px;font-weight:800;text-decoration:none!important;vertical-align:middle}
 .t-served{font-size:15px;font-weight:800;color:#175cd3;background:#e8f1ff;display:inline-block;border-radius:8px;padding:1px 8px}.t-sub{font-size:13px;color:#4e6559}
-.t-item{font-size:20px;font-weight:700;margin-top:10px!important}.t-memo{font-size:16px;font-weight:700;color:#943e21}
+.t-item{font-size:20px;font-weight:700;margin-top:10px!important}.t-memo{font-size:16px;font-weight:700;color:#943e21}.t-special{font-size:21px!important;font-weight:800!important;background:#fff3cd;color:#7a1f0a!important;border:2px solid #d92d20;border-radius:8px;padding:3px 9px;margin:4px 0 2px!important}.t-flag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#d92d20;color:#fff;font-size:14px;font-weight:800;vertical-align:middle}
 .t-rule{border-top:2px dashed #9aa79d;margin:8px 0;height:0}.extra{background:#b3261e;color:#fff;border-radius:6px;padding:1px 8px;font-size:14px}
 .card .actions{display:flex;gap:8px;margin-top:12px}.card .actions button{flex:1}.card:not(.done) .actions button.ok{min-height:84px;font-size:30px;font-weight:800;border-radius:16px}
 .ok{background:#245543;color:#fff;border-color:#245543}.empty{color:#4e6559;padding:12px 0}
@@ -225,6 +225,7 @@ function fill(container,ticket,plain){
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
  const head=add(tlabel(ticket,true),'t-head');
  if(ticket.extra){const tag=document.createElement('span');tag.className='extra';tag.textContent='추가 주문';head.append(' ',tag);}
+ if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent='⚠ 요청 있음';head.append(' ',f);}
  add(new Date(ticket.time).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+(ticket.party?' · '+ticket.party+'명':'')+(ticket.staff?' · 주문 '+ticket.staff:'')+(ticket.togo&&ticket.togo.pickup?' · ⏰ 픽업 '+fmtPickup(ticket.togo.pickup):''),'t-sub');
  const rule=document.createElement('p');rule.className='t-rule';container.append(rule);
  for(const item of ticket.items){
@@ -240,7 +241,7 @@ function fill(container,ticket,plain){
   if(item.en)add(item.en,'t-sub');
   if(item.note)add(item.note,'t-sub');
   if(item.t)add('⏱ '+item.t+'분 소요','t-sub');
-  if(item.memo)add('★ '+item.memo,'t-memo');
+  if(item.memo)add('⚠ 요청: '+item.memo,'t-memo t-special');
  }
  if(ticket.cancels&&ticket.cancels.length){
   const rule2=document.createElement('p');rule2.className='t-rule';container.append(rule2);
