@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128201757"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128201839"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -680,7 +680,7 @@ const groups={
 'BBQ · 볶음':[m(38,'갈비','Kalbi',4099),m(39,'불고기','Bulgogi',3499),m(40,'닭구이','Dak Gui',3199),m(41,'돼지불고기','Spicy Pork',3199,S),m(43,'고등어구이','Mackerel',2499),m(46,'오징어볶음','Calamari',2499,S),m(47,'오징어볶음 사리','Calamari & Noodle',2599,S),m(51,'곱창양볶음','Beef Intestine & Honey Comb',2699,S),m(52,'떡볶이','Rice Cake',2299,S),m(53,'오징어떡볶이','Calamari & Rice Cake',2599,S),m(54,'매운불고기·오징어','Calamari & Beef',2699,S),m(62,'두부김치','Tofu Kimchi',2599,S)],
 '스페셜':[m(61,'족발','Jokbal',[['소',3399],['대',3999]],R),m(65,'파전','Green Onion Pancake',2299),m(66,'해물파전','Seafood Pancake',2399),m(67,'프라이드 치킨','Korean Fried Chicken',2499,R),m(68,'물만두','Steamed Dumpling',2199),m(69,'군만두','Fried Dumpling',2199)],
 '음료 · 주류':[m(0,'탄산음료','Soda',['콜라','다이어트 콜라','스프라이트','선키스트'].map(name=>[name,300])),m(0,'맥주','Beer (Terra)',[['소',500],['대',900],['피처',1600]]),m(0,'소주','Soju',['오리지널','후레쉬','청포도','복숭아'].map(name=>[name,1400])),m(0,'사케','Hot Sake',[['소',500],['대',900]]),m(0,'막걸리','Makgeolli',1400)],
-'추가':[m(0,'파전 소스','Pancake Sauce',100),m(0,'고추장 소스','Gochujang Sauce',100),m(0,RICE_ID,'White Rice',300),m(0,'무절임','Pickled Daikon',200),m(0,'반찬 세트','Banchan Set',600),m(0,'반찬 단품','Single Banchan',300),m(0,'상추','Lettuce',200),m(0,'상추 리필 (족발)','Lettuce Refill',200),m(0,'쌈 세트','Ssam Set',600)]
+'추가':[m(0,'파전 소스','Pancake Sauce',100),m(0,'고추장 소스','Gochujang Sauce',100),m(0,RICE_ID,'White Rice',300),m(0,'무절임','Pickled Daikon',200),m(0,'반찬 세트','Banchan Set',600),m(0,'반찬 단품','Single Banchan',300),m(0,'상추','Lettuce',200),m(0,'상추 리필 (족발)','Lettuce Refill',200),m(0,'쌈 세트','Ssam Set',600),m(0,'포장 백','To-Go Bag',25,{nt:1})]
 };
 function cleanPrices(value){
  const out={};
@@ -699,7 +699,7 @@ const DEFAULT_SETTINGS={taxRate:8.625,taxGratuity:true,staffCount:0,tipCut:20,pr
 function cleanMenu(v){
  const out={off:{},names:{},custom:[],order:{},notax:{}};
  if(!v||typeof v!=='object')return out;
- if(v.notax&&typeof v.notax==='object')for(const [id,x] of Object.entries(v.notax).slice(0,400))if(id.length<=40&&x)out.notax[id]=1;
+ if(v.notax&&typeof v.notax==='object')for(const [id,x] of Object.entries(v.notax).slice(0,400))if(id.length<=40)out.notax[id]=x?1:0;
  if(v.order&&typeof v.order==='object')for(const [cat,ids] of Object.entries(v.order).slice(0,12)){if(cat.length<=30&&Array.isArray(ids))out.order[cat]=[...new Set(ids.filter(x=>typeof x==='string'&&x.length<=40))].slice(0,120);}
  const str=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
  if(v.off&&typeof v.off==='object')for(const [id,k] of Object.entries(v.off).slice(0,400))if(id.length<=40&&(k==='sold'||k==='hide'))out.off[id]=k;
@@ -885,11 +885,18 @@ function persistLocal(){
 // 이전 버전에 저장된 줄(이름 키, ko 없음)도 표시할 수 있게 정규화
 const lineKo=(key,line)=>line.ko||key;
 const lineQty=line=>line.quantity;
+// 세금 없는 메뉴: 메뉴 관리에서 정한 값이 있으면 그것을, 없으면 메뉴의 기본값(예: 포장 백)을 따릅니다.
+function taxFree(key){
+ const id=String(key).split('|')[0];
+ if(Object.prototype.hasOwnProperty.call(settings.menu.notax,id))return !!settings.menu.notax[id];
+ for(const items of Object.values(groups))for(const it of items)if(it.id===id)return !!it.nt;
+ return false;
+}
 function totals(index){
  const entries=[...orders[index].entries()];
  const sub=entries.reduce((sum,[,line])=>sum+line.price*line.quantity,0);
  // 메뉴 관리에서 '세금 없음'으로 정한 메뉴는 세금 계산에서 뺍니다.
- const taxable=entries.reduce((sum,[key,line])=>settings.menu.notax[String(key).split('|')[0]]?sum:sum+line.price*line.quantity,0);
+ const taxable=entries.reduce((sum,[key,line])=>taxFree(key)?sum:sum+line.price*line.quantity,0);
  const gratuity=parties[index]>=GRATUITY_MIN_PARTY?Math.round(sub*GRATUITY_RATE):0;
  const tax=Math.round((taxable+(settings.taxGratuity?gratuity:0))*settings.taxRate/100);
  return {sub,gratuity,tax,total:sub+gratuity+tax};
@@ -2042,7 +2049,7 @@ function openMenuEdit(item){
  el('mePrice').value=item&&item.custom?(item.price/100).toFixed(2):'';
  el('meSpicy').checked=!!(item&&item.s);el('meRice').checked=!!(item&&item.r);
  el('meSpicy').parentNode.hidden=!!item&&!item.custom;el('meRice').parentNode.hidden=!!item&&!item.custom;
- el('meNoTax').checked=!!(item&&settings.menu.notax[item.id]);
+ el('meNoTax').checked=!!(item&&taxFree(item.id));
  el('meDelete').hidden=!(item&&item.custom);el('meError').textContent='';
  el('menuDlg').close();el('menuEditDlg').showModal();
 }
@@ -2076,9 +2083,9 @@ el('menuEditForm').onsubmit=event=>{
   saveMenu(m=>{
    if(item){const c=m.custom.find(x=>x.id===item.id);Object.assign(c,{cat,ko,en,price:cents,s:el('meSpicy').checked?1:0,r:el('meRice').checked?1:0});delete m.names[item.id];}
    else{const nid='c'+Date.now().toString(36);m.custom.push({id:nid,cat,ko,en,price:cents,s:el('meSpicy').checked?1:0,r:el('meRice').checked?1:0});if(el('meNoTax').checked)m.notax[nid]=1;}
-   if(item){if(el('meNoTax').checked)m.notax[item.id]=1;else delete m.notax[item.id];}
+   if(item)m.notax[item.id]=el('meNoTax').checked?1:0;
   });
- }else saveMenu(m=>{m.names[item.id]={ko,en};if(el('meNoTax').checked)m.notax[item.id]=1;else delete m.notax[item.id];});
+ }else saveMenu(m=>{m.names[item.id]={ko,en};m.notax[item.id]=el('meNoTax').checked?1:0;});
  el('menuEditDlg').close();renderMenuAdmin();el('menuDlg').showModal();
 };
 // ---------- 메뉴 가격 수정 ----------
