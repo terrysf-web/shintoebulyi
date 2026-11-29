@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129012540"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129013301"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -136,12 +136,16 @@ main.kboard>.lane-pending>h2{margin:6px 0}
 @media(max-width:900px){.kdonewrap{grid-template-columns:1fr!important}}
 /* 화면 맞춤 v3: 조리 중 8칸(4열×2줄), 대기는 한 줄, 완료는 버튼 두 개(눌러서 팝업) */
 #pending{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:10px;overflow:hidden!important;padding:0 0 6px}
-#pending .card{padding:10px 12px;border-width:3px;overflow-y:auto;min-height:0}
-#pending .t-head{font-size:23px}#pending .t-sub{font-size:13px}
-#pending .t-item{font-size:20px;margin-top:6px!important}
-#pending .t-special{font-size:16px!important;padding:2px 7px;margin:3px 0 2px!important;border-width:2px}
-#pending .t-memo{font-size:16px}#pending .t-flag{font-size:13px;padding:0 7px}
-#pending .t-served{font-size:14px}#pending .t-sub{font-size:12.5px}
+#pending .card{--s:1;padding:calc(10px*var(--s)) calc(12px*var(--s));border-width:3px;overflow-y:auto;min-height:0}
+#pending .card p{margin:calc(2px*var(--s)) 0}
+#pending .t-head{font-size:calc(23px*var(--s))}#pending .t-sub{font-size:calc(12.5px*var(--s))}
+#pending .t-item{font-size:calc(20px*var(--s));margin-top:calc(6px*var(--s))!important}
+#pending .t-special{font-size:calc(16px*var(--s))!important;padding:2px calc(7px*var(--s));margin:calc(3px*var(--s)) 0 calc(2px*var(--s))!important;border-width:2px}
+#pending .t-memo{font-size:calc(16px*var(--s))}#pending .t-flag{font-size:calc(13px*var(--s));padding:0 calc(7px*var(--s))}
+#pending .t-served{font-size:calc(14px*var(--s))}#pending .t-cxtag{font-size:calc(12px*var(--s))}
+#pending .t-rule{margin:calc(6px*var(--s)) 0}
+#pending{grid-auto-flow:row dense}
+#pending .card.tall{grid-row:span 2}
 #pending .empty{grid-column:1/-1}
 .kqueue{flex:none;margin:2px 0 6px;padding:7px 12px;border-radius:10px;background:#fff3cd;border:2px solid #d9822b;color:#7a3e00;font-weight:800;font-size:15px}
 .kbar{flex:none;display:flex;gap:10px}
@@ -364,7 +368,7 @@ function setDone(ticket,done){
 }
 function card(ticket,fresh){
  const node=document.createElement('section');
- node.className='card'+(ticket.table>9?' togo':'')+(ticket.done?' done':'')+(fresh?' fresh':'')+(((ticket.cancels&&ticket.cancels.length)||(ticket.cx&&Object.keys(ticket.cx).length))?' has-cancel':'');
+ node.className='card'+(isTall(ticket)?' tall':'')+(ticket.table>9?' togo':'')+(ticket.done?' done':'')+(fresh?' fresh':'')+(((ticket.cancels&&ticket.cancels.length)||(ticket.cx&&Object.keys(ticket.cx).length))?' has-cancel':'');
  const body=document.createElement('div');fill(body,ticket);
  const actions=document.createElement('div');actions.className='actions';
  const doneBtn=document.createElement('button');doneBtn.type='button';
@@ -514,14 +518,27 @@ function render(){
  const dT=done.filter(t=>!isTg(t)),dG=done.filter(isTg);
  const emptyP=text=>Object.assign(document.createElement('p'),{className:'empty',textContent:text});
  // 화면에는 먼저 들어온 8건(2줄)만 보이고, 나머지는 '대기'로 두었다가 앞 주문이 완료되면 올라옵니다.
- const SHOW=8,shown=pending.slice(0,SHOW),queued=pending.slice(SHOW);
+ // 메뉴가 많은 주문서는 세로 두 칸을 차지합니다(8칸 기준: 보통 1칸, 큰 주문서 2칸).
+ const SHOW=8,shown=[];let used=0,cut=pending.length;
+ for(let k=0;k<pending.length;k++){const w=isTall(pending[k])?2:1;if(shown.length&&used+w>SHOW){cut=k;break;}shown.push(pending[k]);used+=w;if(used>=SHOW){cut=k+1;break;}}
+ const queued=pending.slice(cut);
  el('pendingCount').textContent=pending.length?'('+pending.length+')':'';
  el('pending').replaceChildren(...(shown.length?shown.map(t=>card(t,freshIds.has(t.id))):[emptyP('조리할 주문이 없습니다.')]));
  {const q=el('queue');q.hidden=!queued.length;if(queued.length){q.textContent='⏳ 대기 '+queued.length+'건 · '+queued.map(t=>t.table>9?'🥡'+(t.togo&&t.togo.no?'#'+t.togo.no:'T'+(t.table-9)):t.table+(t.sub||'번')).join(' → ')+'  (앞 주문이 끝나면 올라옵니다)';}}
+ requestAnimationFrame(()=>{try{fitCards();}catch{}});
  el('cntT').textContent=dT.length?'('+dT.length+')':'';el('cntG').textContent=dG.length?'('+dG.length+')':'';
  el('doneT').replaceChildren(...tableFloor(dT));
  el('doneG').replaceChildren(...(dG.length?doneGroups(dG):[emptyP('조리 완료한 TOGO가 없습니다.')]));
 }
+// 주문서가 많거나 메뉴가 많아도 한 장이 칸 안에 전부 보이도록, 넘치면 글씨를 조금씩 줄입니다.
+const isTall=t=>((t.items||[]).length+(t.items||[]).filter(i=>i.memo).length*0.8+((t.cancels&&t.cancels.length)?1:0))>6;
+function fitCards(){
+ for(const c of el('pending').querySelectorAll('.card')){
+  let k=1;c.style.setProperty('--s',1);c.scrollTop=0;
+  while(c.scrollHeight>c.clientHeight+1&&k>0.55){k=Math.round((k-0.05)*100)/100;c.style.setProperty('--s',k);}
+ }
+}
+addEventListener('resize',()=>{try{fitCards();}catch{}});
 el('openDoneT').onclick=()=>el('doneTDlg').showModal();
 el('openDoneG').onclick=()=>el('doneGDlg').showModal();
 const ackSent=new Set();
