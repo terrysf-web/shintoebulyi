@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129170506"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129171032"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -136,7 +136,7 @@ main.kboard>.lane-pending>h2{margin:6px 0}
 @media(max-width:900px){.kdonewrap{grid-template-columns:1fr!important}}
 /* 화면 맞춤 v3: 조리 중 8칸(4열×2줄), 대기는 한 줄, 완료는 버튼 두 개(눌러서 팝업) */
 #pending{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:10px;overflow:hidden!important;padding:0 0 6px}
-#pending .card{--s:1;padding:calc(10px*var(--s)) calc(12px*var(--s));border-width:3px;overflow-y:auto;min-height:0}
+#pending .card{--s:1;padding:calc(10px*var(--s)) calc(12px*var(--s));border-width:3px;overflow:hidden;min-height:0}
 #pending .card p{margin:calc(2px*var(--s)) 0}
 #pending .t-head{font-size:calc(23px*var(--s))}#pending .t-sub{font-size:calc(12.5px*var(--s))}
 #pending .t-item{font-size:calc(20px*var(--s));margin-top:calc(6px*var(--s))!important}
@@ -531,16 +531,23 @@ function render(){
 }
 // 주문서가 많거나 메뉴가 많아도 한 장이 칸 안에 전부 보이도록, 넘치면 글씨를 조금씩 줄입니다.
 const isTall=t=>((t.items||[]).length+(t.items||[]).filter(i=>i.memo).length*0.8+((t.cancels&&t.cancels.length)?1:0))>6;
-function fitCards(){
- // 카드 칸에 딱 맞는 가장 큰 글씨를 찾습니다(주문이 적으면 크게, 많으면 작게). 0.55~1.45배.
- for(const c of el('pending').querySelectorAll('.card')){
-  let lo=0.55,hi=1.45;c.scrollTop=0;
-  c.style.setProperty('--s',hi);
-  if(c.scrollHeight<=c.clientHeight+1){continue;}
-  for(let i=0;i<9;i++){const mid=(lo+hi)/2;c.style.setProperty('--s',mid);if(c.scrollHeight>c.clientHeight+1)hi=mid;else lo=mid;}
-  c.style.setProperty('--s',Math.round(lo*100)/100);c.scrollTop=0;
- }
+function fitOne(c){
+ // 스크롤 없이 카드 안에 전부 들어가는 가장 큰 글씨(0.3~1.45배)를 찾습니다.
+ const over=()=>c.scrollHeight>c.clientHeight||c.scrollWidth>c.clientWidth;
+ let lo=0.3,hi=1.45;c.scrollTop=0;
+ c.style.setProperty('--s',hi);
+ if(!over())return;
+ for(let i=0;i<10;i++){const mid=(lo+hi)/2;c.style.setProperty('--s',mid);if(over())hi=mid;else lo=mid;}
+ let k=Math.floor(lo*100)/100;c.style.setProperty('--s',k);
+ // 경계에서 1픽셀 넘치는 경우를 막기 위해 한 번 더 확인하며 줄입니다.
+ while(over()&&k>0.3){k=Math.round((k-0.02)*100)/100;c.style.setProperty('--s',k);}
+ c.scrollTop=0;
 }
+function fitCards(){for(const c of el('pending').querySelectorAll('.card'))fitOne(c);}
+// 글꼴이 늦게 로드되거나 화면 배율이 바뀌어도 다시 맞춥니다.
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitCards());}catch{}
+try{new ResizeObserver(()=>{requestAnimationFrame(()=>{try{fitCards();}catch{}});}).observe(el('pending'));}catch{}
+setInterval(()=>{try{fitCards();}catch{}},3000);   // 다른 변화(나감 표시 등)로 높이가 바뀐 경우 대비
 addEventListener('resize',()=>{try{fitCards();}catch{}});
 el('openDoneT').onclick=()=>el('doneTDlg').showModal();
 el('openDoneG').onclick=()=>el('doneGDlg').showModal();
