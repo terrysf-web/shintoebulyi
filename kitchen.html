@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129011010"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129012540"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -134,6 +134,24 @@ main.kboard>.lane-pending>h2{margin:6px 0}
 .dgroup{min-width:72px;min-height:38px;padding:3px 8px;border-radius:8px}.dgroup .dg-title{font-size:14px}.dgroup small{font-size:10.5px}
 .dwrap{gap:6px}
 @media(max-width:900px){.kdonewrap{grid-template-columns:1fr!important}}
+/* 화면 맞춤 v3: 조리 중 8칸(4열×2줄), 대기는 한 줄, 완료는 버튼 두 개(눌러서 팝업) */
+#pending{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:10px;overflow:hidden!important;padding:0 0 6px}
+#pending .card{padding:10px 12px;border-width:3px;overflow-y:auto;min-height:0}
+#pending .t-head{font-size:23px}#pending .t-sub{font-size:13px}
+#pending .t-item{font-size:20px;margin-top:6px!important}
+#pending .t-special{font-size:16px!important;padding:2px 7px;margin:3px 0 2px!important;border-width:2px}
+#pending .t-memo{font-size:16px}#pending .t-flag{font-size:13px;padding:0 7px}
+#pending .t-served{font-size:14px}#pending .t-sub{font-size:12.5px}
+#pending .empty{grid-column:1/-1}
+.kqueue{flex:none;margin:2px 0 6px;padding:7px 12px;border-radius:10px;background:#fff3cd;border:2px solid #d9822b;color:#7a3e00;font-weight:800;font-size:15px}
+.kbar{flex:none;display:flex;gap:10px}
+.kdonebtn{flex:1;min-height:52px;font-size:19px;font-weight:800;border-radius:14px;border:3px solid #6b7a8d;background:#dde5ee;color:#1d2433;box-shadow:0 3px 0 #98a2b3}
+.kdonebtn.togo{border-color:#a8841a;background:#f6e8b0;box-shadow:0 3px 0 #c9a54a}
+.kdonebtn b{font-weight:800;color:#05603a}
+dialog.listdlg{border:0;border-radius:20px;padding:16px;width:min(900px,94vw);max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(16,24,40,.3)}dialog.listdlg::backdrop{background:#14271e88}
+dialog.listdlg h2{margin:0 0 8px;font-size:20px;border:0}
+dialog.listdlg .tfloor{max-width:none}
+@media(max-width:900px){#pending{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important}}
 </style>
 <header><strong>주방 주문</strong><div class="hbtns"><span id="status">연결 중…</span>
 <label><input type="checkbox" id="auto"> 새 주문 자동 인쇄</label>
@@ -142,11 +160,11 @@ main.kboard>.lane-pending>h2{margin:6px 0}
 <button type="button" id="logout">로그아웃</button></div></header>
 <main class="kboard">
 <section class="klane lane-pending kwide"><h2>조리 중 <span id="pendingCount"></span> <span class="lane-hint">먼저 들어온 주문이 왼쪽, 새 주문은 뒤에 붙습니다</span></h2><div id="pending" class="grid"></div></section>
-<div class="kdonewrap">
-<section class="kcard ktable"><h1>🍽 테이블 조리 완료</h1><div id="doneT" class="tfloor"></div></section>
-<section class="kcard ktogo"><h1>🥡 TOGO 조리 완료</h1><div id="doneG" class="dwrap"></div></section>
-</div>
+<div id="queue" class="kqueue" hidden></div>
+<div class="kbar"><button type="button" id="openDoneT" class="kdonebtn">🍽 테이블 조리 완료 <b id="cntT"></b></button><button type="button" id="openDoneG" class="kdonebtn togo">🥡 TOGO 조리 완료 <b id="cntG"></b></button></div>
 </main>
+<dialog id="doneTDlg" class="listdlg"><h2>🍽 테이블 조리 완료</h2><div id="doneT" class="tfloor"></div><p class="hint" style="margin:8px 0">테이블을 누르면 지난 주문서를 볼 수 있습니다.</p><div class="actions"><button type="button" class="ok" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
+<dialog id="doneGDlg" class="listdlg"><h2>🥡 TOGO 조리 완료</h2><div id="doneG" class="dwrap"></div><div class="actions" style="margin-top:10px"><button type="button" class="ok" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
 <dialog id="diagDlg"><h2>연결 진단</h2><pre id="diagText" style="white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace"></pre><div style="display:flex;gap:8px"><button type="button" id="diagRefresh">새로 보기</button><button type="button" id="diagReconnect">연결 새로 맺기</button><button type="button" id="diagReset">다시 시작</button><button type="button" id="diagClose">닫기</button></div></dialog>
 <dialog id="doneDlg"><div class="card done" id="doneBody"></div><div class="actions" style="display:flex;gap:8px;margin-top:12px"><button type="button" id="doneUndo">되돌리기</button><button type="button" id="doneClose" class="ok">닫기</button></div></dialog>
 <div id="printArea"></div>
@@ -495,11 +513,17 @@ function render(){
  const isTg=t=>t.table>9;
  const dT=done.filter(t=>!isTg(t)),dG=done.filter(isTg);
  const emptyP=text=>Object.assign(document.createElement('p'),{className:'empty',textContent:text});
+ // 화면에는 먼저 들어온 8건(2줄)만 보이고, 나머지는 '대기'로 두었다가 앞 주문이 완료되면 올라옵니다.
+ const SHOW=8,shown=pending.slice(0,SHOW),queued=pending.slice(SHOW);
  el('pendingCount').textContent=pending.length?'('+pending.length+')':'';
- el('pending').replaceChildren(...(pending.length?pending.map(t=>card(t,freshIds.has(t.id))):[emptyP('조리할 주문이 없습니다.')]));
+ el('pending').replaceChildren(...(shown.length?shown.map(t=>card(t,freshIds.has(t.id))):[emptyP('조리할 주문이 없습니다.')]));
+ {const q=el('queue');q.hidden=!queued.length;if(queued.length){q.textContent='⏳ 대기 '+queued.length+'건 · '+queued.map(t=>t.table>9?'🥡'+(t.togo&&t.togo.no?'#'+t.togo.no:'T'+(t.table-9)):t.table+(t.sub||'번')).join(' → ')+'  (앞 주문이 끝나면 올라옵니다)';}}
+ el('cntT').textContent=dT.length?'('+dT.length+')':'';el('cntG').textContent=dG.length?'('+dG.length+')':'';
  el('doneT').replaceChildren(...tableFloor(dT));
  el('doneG').replaceChildren(...(dG.length?doneGroups(dG):[emptyP('조리 완료한 TOGO가 없습니다.')]));
 }
+el('openDoneT').onclick=()=>el('doneTDlg').showModal();
+el('openDoneG').onclick=()=>el('doneGDlg').showModal();
 const ackSent=new Set();
 function kwrite(o){return adapter.write(o).then(x=>{DIAG.write={ok:true,at:Date.now()};return x;},e=>{DIAG.write={ok:false,err:e.code||e.message||'?',at:Date.now()};throw e;});}
 let cancelAlert=false;
