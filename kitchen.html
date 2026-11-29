@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129005904"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129011010"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -111,12 +111,18 @@ dialog#doneDlg{border-radius:22px;box-shadow:0 24px 70px rgba(16,24,40,.3)}
 .dgroup{min-width:0;min-height:0;padding:4px 10px;border-radius:10px}
 .dgroup .dg-title{font-size:15px;margin:0}.dg-start{font-size:11px}
 @media(max-width:700px){.tfloor{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 화면 높이에 맞춤: 조리 중 칸은 안에서 스크롤되고, 조리 완료 칸은 늘 아래에 보입니다 */
+main.kboard{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100dvh - 72px);padding-top:8px;padding-bottom:8px;overflow:hidden}
+main.kboard>.lane-pending{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:0}
+main.kboard>.lane-pending>h2{margin:6px 0}
+#pending{flex:1;min-height:0;overflow-y:auto;align-content:start;padding:2px 2px 8px}
+.kdonewrap{flex:none}
 /* 지금 조리할 주문서는 크게, 지난(조리 완료) 주문서는 아주 작게 */
-#pending{grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
-#pending .card{padding:18px 20px;border-width:3px}
-#pending .t-head{font-size:36px}#pending .t-sub{font-size:17px}
-#pending .t-item{font-size:30px;margin-top:14px!important}
-#pending .t-special{font-size:27px!important}#pending .t-flag{font-size:19px}
+#pending{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+#pending .card{padding:12px 16px;border-width:3px}
+#pending .t-head{font-size:30px}#pending .t-sub{font-size:15px}
+#pending .t-item{font-size:26px;margin-top:8px!important}
+#pending .t-special{font-size:23px!important}#pending .t-flag{font-size:19px}
 #pending .t-served{font-size:19px}#pending .t-memo{font-size:22px}
 .kdonewrap{grid-template-columns:1fr!important;gap:8px}
 .kcard{padding:6px 10px 8px;border-width:2px;border-radius:14px;box-shadow:0 3px 8px rgba(16,24,40,.14)}
@@ -212,7 +218,8 @@ function autoFinish(){
  for(const t of tickets.values()){
   if(t.done||autoDoneSent.has(t.id))continue;
   const live=(t.items||[]).filter(it=>!((t.cx&&t.cx[it.ko]||0)>=it.qty));
-  if(!live.length||!live.every(it=>itemDoneAny(t,it)))continue;
+  // 모든 메뉴가 취소되었으면 조리할 게 없으므로 바로 완료로 내립니다.
+  if(live.length&&!live.every(it=>itemDoneAny(t,it)))continue;
   autoDoneSent.add(t.id);
   const cd={...(t.cd||{})};live.forEach(it=>{cd[it.ko]=true;});
   const next={...t,cd,done:true,doneAt:new Date().toISOString()};
