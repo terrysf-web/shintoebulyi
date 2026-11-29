@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261128235159"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261129005904"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -242,7 +242,7 @@ function fill(container,ticket,plain){
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
  const head=add(tlabel(ticket,true),'t-head');
  if(ticket.extra){const tag=document.createElement('span');tag.className='extra';tag.textContent='추가 주문';head.append(' ',tag);}
- if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent='⚠ 요청 있음';head.append(' ',f);}
+ if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent=(ticket.memoAt&&Date.now()-ticket.memoAt<15*60000)?'✏ 요청 수정됨':'⚠ 요청 있음';head.append(' ',f);}
  add(new Date(ticket.time).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+(ticket.party?' · '+ticket.party+'명':'')+(ticket.staff?' · 주문 '+ticket.staff:'')+(ticket.togo&&ticket.togo.pickup?' · ⏰ 픽업 '+fmtPickup(ticket.togo.pickup):''),'t-sub');
  const rule=document.createElement('p');rule.className='t-rule';container.append(rule);
  for(const item of ticket.items){
@@ -497,6 +497,7 @@ const ackSent=new Set();
 function kwrite(o){return adapter.write(o).then(x=>{DIAG.write={ok:true,at:Date.now()};return x;},e=>{DIAG.write={ok:false,err:e.code||e.message||'?',at:Date.now()};throw e;});}
 let cancelAlert=false;
 const cxSeen=new Map();
+const memoSeen=new Map();   // 주문서별 요청(메모) 내용: 바뀌면 알림음
 function onTickets(map){
  DIAG.sub.tickets=Date.now();
  const first=seen===null;
@@ -505,6 +506,7 @@ function onTickets(map){
  for(const [id,json] of Object.entries(map)){
   let t;try{t=JSON.parse(json);}catch{continue;}
   if(!t||t.id!==id||!Array.isArray(t.items))continue;
+  {const ms=(t.items||[]).map(x=>x.memo||'').join('|');const pm=memoSeen.get(id);memoSeen.set(id,ms);if(!first&&pm!==undefined&&pm!==ms&&!t.done)cancelAlert=true;}
   {const sum=Object.values(t.cx||{}).reduce((a,b)=>a+b,0);const prev=cxSeen.get(id);cxSeen.set(id,sum);if(!first&&prev!==undefined&&sum>prev)cancelAlert=true;}
   tickets.set(id,t);
   if(!seen.has(id)){seen.add(id);if(!first&&!t.done)incoming.push(t);}
