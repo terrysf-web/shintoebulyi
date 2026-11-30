@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261130014907"><title>Shin Toe Bul Yi 주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261130015101"><title>Shin Toe Bul Yi 주방</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -147,7 +147,8 @@ main.kboard>.lane-pending>h2{margin:6px 0}
 #pending .t-rule{margin:calc(6px*var(--s)) 0}
 #pending{grid-auto-flow:row dense}
 #pending .empty{grid-column:1/-1}
-.kqueue{flex:none;margin:2px 0 6px;padding:7px 12px;border-radius:10px;background:#fff3cd;border:2px solid #d9822b;color:#7a3e00;font-weight:800;font-size:15px}
+.kqueue{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:none;margin:2px 0 6px;padding:7px 12px;border-radius:10px;background:#fff3cd;border:2px solid #d9822b;color:#7a3e00;font-weight:800;font-size:15px}
+.qchip{background:#fff;border:2px solid #d9822b;border-radius:8px;padding:1px 10px;font-weight:800;color:#7a3e00}.qchip.togo{background:#fff8dc}
 .kbar{flex:none;display:flex;gap:10px}
 .kdonebtn{flex:1;min-height:52px;font-size:19px;font-weight:800;border-radius:14px;border:3px solid #6b7a8d;background:#dde5ee;color:#1d2433;box-shadow:0 3px 0 #98a2b3}
 .kdonebtn.togo{border-color:#a8841a;background:#f6e8b0;box-shadow:0 3px 0 #c9a54a}
@@ -534,7 +535,10 @@ function render(){
  {const pe=el('pending');pe.style.setProperty('grid-template-columns','repeat('+cols+',minmax(0,1fr))','important');pe.style.setProperty('grid-template-rows','minmax(0,1fr)','important');}
  el('pendingCount').textContent=pending.length?'('+pending.length+')':'';
  el('pending').replaceChildren(...(shown.length?shown.map(t=>card(t,freshIds.has(t.id))):[emptyP('조리할 주문이 없습니다.')]));
- {const q=el('queue');q.hidden=!queued.length;if(queued.length){q.textContent='⏳ 대기 '+queued.length+'건 · '+queued.map(t=>t.table>9?'🥡'+(t.togo&&t.togo.no?'#'+t.togo.no:'T'+(t.table-9)):t.table+(t.sub||'번')).join(' → ')+'  (앞 주문이 끝나면 올라옵니다)';}}
+ {const q=el('queue');q.hidden=!queued.length;q.replaceChildren();if(queued.length){
+  const lab=document.createElement('strong');lab.textContent='⏳ 대기';q.append(lab);
+  for(const t of queued){const c=document.createElement('span');c.className='qchip'+(t.table>9?' togo':'');c.textContent=t.table>9?'🥡 TOGO'+(t.togo&&t.togo.no?' #'+t.togo.no:''):t.table+(t.sub||'번')+' 테이블';q.append(c);}
+ }}
  requestAnimationFrame(()=>{try{fitCards();}catch{}});
  el('cntT').textContent=dT.length?'('+dT.length+')':'';el('cntG').textContent=dG.length?'('+dG.length+')':'';
  el('doneT').replaceChildren(...tableFloor(dT));
