@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211210437"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211210801"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -567,15 +567,18 @@ const isTall=t=>((t.items||[]).length+(t.items||[]).filter(i=>i.memo).length*0.8
 function setHeaderHeight(){try{document.documentElement.style.setProperty('--hh',Math.ceil(document.querySelector('header').getBoundingClientRect().height)+'px');}catch{}}
 addEventListener('resize',setHeaderHeight);setTimeout(setHeaderHeight,0);setTimeout(setHeaderHeight,1500);
 function fitOne(c){
- // 스크롤 없이 카드 안에 전부 들어가는 가장 큰 글씨(0.3~1.45배)를 찾습니다.
+ // 스크롤 없이 카드 안에 전부 들어가는 가장 큰 글씨(0.3~1.9배)를 찾습니다.
  const over=()=>c.scrollHeight>c.clientHeight||c.scrollWidth>c.clientWidth;
- let lo=0.3,hi=1.45;c.scrollTop=0;
+ let lo=0.3,hi=1.9;c.scrollTop=0;
  c.style.setProperty('--s',hi);
  if(!over())return;
  for(let i=0;i<10;i++){const mid=(lo+hi)/2;c.style.setProperty('--s',mid);if(over())hi=mid;else lo=mid;}
  let k=Math.floor(lo*100)/100;c.style.setProperty('--s',k);
  // 경계에서 1픽셀 넘치는 경우를 막기 위해 한 번 더 확인하며 줄입니다.
  while(over()&&k>0.3){k=Math.round((k-0.02)*100)/100;c.style.setProperty('--s',k);}
+ // 글씨를 키울 때 메뉴 이름이 두 줄로 쪼개지면(예: '1 ×' 다음 줄에 이름) 읽기 불편하므로, 한 줄에 들어가는 크기까지만 키웁니다(1배 아래로는 줄이지 않음).
+ const wraps=()=>[...c.querySelectorAll('.t-item')].some(el=>{if(el.classList.contains('t-special'))return false;const fs=parseFloat(getComputedStyle(el).fontSize)||16;return el.getBoundingClientRect().height>fs*1.9;});
+ while(k>1.0&&wraps()){k=Math.round((k-0.05)*100)/100;c.style.setProperty('--s',k);}
  c.scrollTop=0;
 }
 function fitCards(){for(const c of el('pending').querySelectorAll('.card'))fitOne(c);}
