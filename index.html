@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211223845"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211224744"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -146,6 +146,17 @@ html:not(.order-mode) #barTogo{display:flex;flex-wrap:wrap;align-items:center;ga
 html:not(.order-mode) #barTogo:empty{display:none}
 html:not(.order-mode) #barTogo .qt{min-height:46px!important;font-size:17px!important;padding:1px 16px 1px 12px!important}
 html:not(.order-mode) #orderBar #barDock .dock-row .bar-quick{flex:1}
+/* 바로가기 격자: TOGO N번을 N번 테이블 버튼 바로 위 칸에 맞춥니다 */
+html:not(.order-mode) #orderBar #barDock{display:grid;grid-template-columns:auto repeat(var(--nq,9),minmax(0,1fr));grid-auto-flow:row;align-items:center;gap:10px 0;position:fixed;left:16px;bottom:14px;width:calc(100vw - var(--asideW,430px) - 40px)}
+html:not(.order-mode) #orderBar #barDock .dock-row,html:not(.order-mode) #orderBar #barDock #barTogo,html:not(.order-mode) #orderBar #barDock #barQuick{display:contents}
+html:not(.order-mode) #orderBar #barDock #backHome{grid-row:2;grid-column:1;margin-right:14px}
+html:not(.order-mode) #orderBar #barDock .qt{justify-self:center;min-height:50px!important;font-size:18px!important}
+html:not(.order-mode) #orderBar #barDock .qt.togo{padding:2px 16px!important;gap:0}
+html:not(.order-mode) #orderBar #barDock .qt .tgsvg{display:block}
+#orderBar .qt.togo.cur .tgsvg{color:#fff}
+#orderBar .tgbox{position:relative;display:inline-block;font-size:34px;line-height:1;width:1.15em;text-align:center}
+#orderBar .tgbox b{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%);font-size:15px;font-weight:900;color:#111827;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;font-family:system-ui,sans-serif}
+#orderBar .qt.togo.cur .tgbox b{color:#111827}
 </style>
 <style id="theme">
 @media(max-width:640px){
@@ -2893,21 +2904,15 @@ setInterval(()=>{if(orderView==='home')renderTableHome();},30000);
 function renderQuickTables(){
  const box=el('barQuick');if(!box)return;
  try{const as=document.querySelector('aside');if(as&&as.offsetWidth)document.documentElement.style.setProperty('--asideW',as.offsetWidth+'px');}catch{}
- // 1~9번 테이블을 항상 순서대로 모두 보여 주고(4~7번을 나눴으면 4A·4B), 주문이 있는 TOGO는 그 뒤에 붙입니다.
+ // 1~9번 테이블을 항상 순서대로 모두 보여 주고(4~7번을 나눴으면 4A·4B), TOGO N번은 N번 테이블 바로 위 칸에 둡니다.
  const list=[];
  for(let no=1;no<=TABLE_COUNT;no++){
   list.push(no-1);
   const bi=bSlotOf(no);
   if(bi>=0&&splitNow(no))list.push(bi);
  }
- const togoList=[];
- for(let i=TABLE_COUNT;i<B_BASE;i++)if(orders[i].size>0||i===activeTable)togoList.push(i);
- togoList.sort((a,b)=>((togos[a]&&togos[a].no)||1000+a)-((togos[b]&&togos[b].no)||1000+b));
- const mk=i=>{
-  const b=document.createElement('button');b.type='button';b.className='qt';
-  const label=isTogo(i)?'🥡'+((togos[i]&&togos[i].no)?'#'+togos[i].no:'T'+(i-TABLE_COUNT+1)):slotLabel(i);
-  const dot=document.createElement('i');dot.className='qd';const lab=document.createElement('span');lab.textContent=label;b.append(dot,lab);
-  b.setAttribute('aria-label',slotLabel(i)+'으로 이동');
+ const colOfTable={};list.forEach((slot,k)=>{const no=baseNo(slot);if(colOfTable[no]===undefined)colOfTable[no]=k+2;});
+ const stateOf=(b,i)=>{
   if(i===activeTable){b.classList.add('cur');b.setAttribute('aria-pressed','true');}
   const hasOrder=orders[i].size>0;
   const unsent=[...orders[i].values()].reduce((n,l)=>n+pendingOf(l),0)>0;
@@ -2917,12 +2922,35 @@ function renderQuickTables(){
   else if(si.total&&si.served>=si.total)b.classList.add('allserved');
   else if(ks==='done')b.classList.add('cooked');
   else b.classList.add('cooking');
+ };
+ const mk=(i,k)=>{
+  const b=document.createElement('button');b.type='button';b.className='qt';
+  const dot=document.createElement('i');dot.className='qd';const lab=document.createElement('span');lab.textContent=slotLabel(i);b.append(dot,lab);
+  b.setAttribute('aria-label',slotLabel(i)+'으로 이동');
+  stateOf(b,i);
+  b.style.gridRow='2';b.style.gridColumn=String(k+2);
   b.onclick=()=>{if(i!==activeTable)openTable(i);};
   return b;
  };
+ // TOGO 버튼: 포장 상자 그림 안에 번호를 넣습니다(#은 붙이지 않음).
+ const togoIcon=n=>'<span class="tgbox" aria-hidden="true">🥡<b>'+String(n)+'</b></span>';
+ const togoList=[];
+ for(let i=TABLE_COUNT;i<B_BASE;i++)if(orders[i].size>0||i===activeTable)togoList.push(i);
+ togoList.sort((a,b)=>((togos[a]&&togos[a].no)||1000+a)-((togos[b]&&togos[b].no)||1000+b));
+ const mkTogo=i=>{
+  const n=(togos[i]&&togos[i].no)||(i-TABLE_COUNT+1);
+  const b=document.createElement('button');b.type='button';b.className='qt togo';
+  b.innerHTML=togoIcon(n);
+  b.setAttribute('aria-label','TOGO '+n+'번으로 이동');
+  stateOf(b,i);
+  b.style.gridRow='1';
+  if(n>=1&&n<=TABLE_COUNT&&colOfTable[n])b.style.gridColumn=String(colOfTable[n]);
+  b.onclick=()=>{if(i!==activeTable)openTable(i);};
+  return b;
+ };
+ try{document.getElementById('barDock').style.setProperty('--nq',String(list.length));}catch{}
  box.replaceChildren(...list.map(mk));
- // TOGO는 위쪽 정보 줄에 따로 보여 줍니다.
- const tb=el('barTogo');if(tb)tb.replaceChildren(...togoList.map(mk));
+ const tb=el('barTogo');if(tb)tb.replaceChildren(...togoList.map(mkTogo));
 }
 function updateOrderBar(){
  renderQuickTables();
