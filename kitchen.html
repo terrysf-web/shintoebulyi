@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211214614"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211214646"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -280,7 +280,16 @@ function setItemDone(ticket,item,done){
  kwrite({tickets:{[ticket.id]:JSON.stringify(next)}}).catch(()=>status('저장 실패 · 다시 눌러 주세요',true));
 }
 // 주방에서는 메뉴 이름의 띄어쓰기를 없애 짧게 보여 줍니다(예: 김치 돌솥 → 김치돌솥). 옵션(' · 소')은 그대로 둡니다.
-const dn=ko=>{const i=String(ko).indexOf(' · ');return i<0?String(ko).replace(/\s+/g,''):String(ko).slice(0,i).replace(/\s+/g,'')+String(ko).slice(i);};
+// 아래 SHORT 표에 '원래이름(띄어쓰기 없이)': '줄인이름'을 적으면 주방 화면에서 줄인 이름으로 나옵니다.
+const SHORT={
+ // 예) '소고기순두부':'소순두',
+};
+const dn=ko=>{
+ const t=String(ko),i=t.indexOf(' · ');
+ const base=(i<0?t:t.slice(0,i)).replace(/\s+/g,'');
+ const opt=i<0?'':t.slice(i);
+ return (SHORT[base]||base)+opt;
+};
 function fill(container,ticket,plain){
  container.replaceChildren();
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
