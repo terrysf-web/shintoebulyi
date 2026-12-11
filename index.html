@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211211002"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211211440"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -623,7 +623,7 @@ html:not(.order-mode) .oh-tools{display:none}
 <dialog id="orderFirstDlg" class="option" aria-labelledby="orderFirstText"><h2 id="orderFirstText"></h2>
 <ul id="orderFirstList" style="margin:6px 0 10px;padding-left:20px;font-weight:700"></ul>
 <p class="hint">같은 음식은 먼저 주문한 테이블에 먼저 나가야 합니다. 그 테이블에 먼저 내보낸 뒤 이 테이블에 표시하세요.</p>
-<div class="tools"><button type="button" id="orderFirstOk" class="ok" style="min-height:56px;font-weight:800">확인</button></div></dialog>
+<div class="tools"><button type="button" id="orderFirstOk" class="ok" style="min-height:56px;font-weight:800">확인</button><button type="button" id="orderFirstSkip" style="min-height:56px">🔑 사장 비밀번호로 건너뛰기</button></div></dialog>
 <dialog id="memoDlg" class="option" aria-labelledby="memoTitle"><form id="memoForm"><h2 id="memoTitle"></h2><input id="memoInput" maxlength="80" placeholder="예: 덜 맵게, 양파 빼고, 포장" aria-label="메모"><div id="memoQuick"></div><button type="submit">저장</button> <button id="memoCancel" type="button">취소</button></form></dialog>
 <dialog id="payment" class="option" aria-labelledby="paymentTitle">
 <form id="paymentForm">
@@ -1281,26 +1281,27 @@ function mustServeFirst(i,line){
  }
  return hit;
 }
-function warnServeOrder(list){
+function warnServeOrder(list,proceed){
  const names=[...new Set(list.map(h=>slotLabel(h.slot)))];
  el('orderFirstText').textContent=names.join(', ')+(names.length>1?'이 먼저 주문했습니다.':'이 먼저 주문했습니다.');
  el('orderFirstList').replaceChildren(...list.map(h=>{const li=document.createElement('li');li.textContent=h.ko+' → '+slotLabel(h.slot)+' 먼저 나가야 합니다';return li;}));
  el('orderFirstOk').onclick=()=>el('orderFirstDlg').close();
+ el('orderFirstSkip').onclick=()=>{el('orderFirstDlg').close();requireOwner(proceed,true);};
  el('orderFirstDlg').showModal();
 }
-function tapServe(key,undo){
+function tapServe(key,undo,force){
  const line=orders[activeTable].get(key);if(!line)return;
  const max=line.quantity,cur=line.served||0;
- if(!undo&&cur<max){const h=mustServeFirst(activeTable,line);if(h){warnServeOrder([h]);return;}}
+ if(!undo&&!force&&cur<max){const h=mustServeFirst(activeTable,line);if(h){warnServeOrder([h],()=>tapServe(key,false,true));return;}}
  if(undo){line.served=cur>=max?0:cur+1;}
  else{if(cur>=max)return;line.served=cur+1;}
  line.servedAt=Date.now();
  autoFinishServed(activeTable);
  saveOrders();renderCart();
 }
-function serveAllToggle(){
+function serveAllToggle(force){
  const lines=[...orders[activeTable].values()].filter(canServe);
- {const hits=lines.filter(l=>(l.served||0)<l.quantity).map(l=>mustServeFirst(activeTable,l)).filter(Boolean);if(hits.length){warnServeOrder(hits);return;}}
+ if(!force){const hits=lines.filter(l=>(l.served||0)<l.quantity).map(l=>mustServeFirst(activeTable,l)).filter(Boolean);if(hits.length){warnServeOrder(hits,()=>serveAllToggle(true));return;}}
  for(const l of lines){l.served=l.quantity;l.servedAt=Date.now();}
  autoFinishServed(activeTable);
  saveOrders();renderCart();
@@ -1384,7 +1385,7 @@ function askConfirm(message,onYes){
  el('confirmNo').onclick=()=>el('confirmDlg').close();
  el('confirmDlg').showModal();
 }
-el('serveAll').onclick=serveAllToggle;
+el('serveAll').onclick=()=>serveAllToggle();
 // 금액 직접 추가: 메뉴에 없는 금액을 한 줄로 더합니다(주방으로 가지 않음).
 el('manualAdd').onclick=()=>{el('manualName').value='';el('manualAmt').value='';el('manualNoTax').checked=false;el('manualErr').textContent='';el('manualDlg').showModal();el('manualAmt').focus();};
 el('manualCancel').onclick=()=>el('manualDlg').close();
@@ -2975,9 +2976,11 @@ async function hashPin(pin){
  let h=2166136261;for(const ch of text){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
  return 'f'+h.toString(16);
 }
-let ownerUntil=0,ownerAction=null;
-function requireOwner(then){
- if(!Sync.enabled||Date.now()<ownerUntil){then();return;}
+let ownerUntil=0,ownerAction=null,ownerFresh=false;
+// fresh=true: 10분 동안 풀려 있는 상태여도 매번 사장 비밀번호를 다시 묻습니다(순서 경고 건너뛰기용).
+function requireOwner(then,fresh){
+ if(!Sync.enabled||(!fresh&&Date.now()<ownerUntil)){then();return;}
+ ownerFresh=!!fresh;
  const setup=!settings.pinHash;
  ownerAction=then;
  el('pinTitle').textContent=setup?'사장 비밀번호 설정':'사장 비밀번호';
@@ -2987,7 +2990,7 @@ function requireOwner(then){
  el('pinDlg').showModal();
  el('pinInput').focus();
 }
-el('pinCancel').onclick=()=>{ownerAction=null;el('pinDlg').close();};
+el('pinCancel').onclick=()=>{ownerAction=null;ownerFresh=false;el('pinDlg').close();};
 el('pinForm').onsubmit=async event=>{
  event.preventDefault();
  const pin=el('pinInput').value;
@@ -3001,7 +3004,8 @@ el('pinForm').onsubmit=async event=>{
  } else if(await hashPin(pin)!==settings.pinHash){
   el('pinError').textContent='비밀번호가 맞지 않습니다.';el('pinInput').select();return;
  }
- ownerUntil=Date.now()+10*60*1000;
+ if(!ownerFresh)ownerUntil=Date.now()+10*60*1000;
+ ownerFresh=false;
  el('pinDlg').close();
  const action=ownerAction;ownerAction=null;
  if(action)action();
