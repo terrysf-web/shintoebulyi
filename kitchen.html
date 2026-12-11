@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211220002"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211220747"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -297,9 +297,17 @@ const dn=ko=>{
  const opt=i<0?'':t.slice(i);
  return (SHORT[base]||base)+opt;
 };
-function fill(container,ticket,plain){
- container.replaceChildren();
+function fill(container,ticket,plain,opts){
+ const appendMode=!!(opts&&opts.append);
+ if(!appendMode)container.replaceChildren();
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
+ if(appendMode){
+  // 같은 테이블의 추가 주문은 첫 주문 아래에 이어서 붙입니다.
+  const rule0=document.createElement('p');rule0.className='t-rule t-rule-extra';container.append(rule0);
+  const lab=add('','t-sub t-extra-label');const tag=document.createElement('span');tag.className='extra';tag.textContent='추가';lab.append(tag,' ');
+  const tm0=document.createElement('span');tm0.className='t-time';tm0.textContent=new Date(ticket.time).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s+/g,'');lab.append(tm0);
+  if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent=(ticket.memoAt&&Date.now()-ticket.memoAt<15*60000)?'수정됨':'요청';lab.append(' ',f);}
+ }else{
  const head=add(tlabel(ticket,true),'t-head');
  if(ticket.extra){const tag=document.createElement('span');tag.className='extra';tag.textContent='추가 주문';head.append(' ',tag);}
  if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent=(ticket.memoAt&&Date.now()-ticket.memoAt<15*60000)?'수정됨':'요청';head.append(' ',f);}
@@ -312,7 +320,8 @@ function fill(container,ticket,plain){
   info.append(info.textContent?' ':'',tm);
  }
  const rule=document.createElement('p');rule.className='t-rule';container.append(rule);
- let itemNo=0;
+ }
+ let itemNo=(opts&&opts.start)?opts.start-1:0;
  for(const item of ticket.items){
   itemNo++;
   const cx=(ticket.cx&&ticket.cx[item.ko])||0;
@@ -346,6 +355,7 @@ function fill(container,ticket,plain){
    }
   }
  }
+ return itemNo;
 }
 let printJobs=0;
 function printTicket(ticket){
@@ -423,10 +433,12 @@ function setDone(ticket,done){
  tickets.set(ticket.id,next);render();
  kwrite({tickets:{[ticket.id]:JSON.stringify(next)}}).catch(()=>status('저장 실패 · 다시 눌러 주세요',true));
 }
-function card(ticket,fresh){
+function card(ticket,fresh,extras){
+ extras=extras||[];
  const node=document.createElement('section');
  node.className='card'+(ticket.table>9?' togo':'')+(ticket.done?' done':'')+(fresh?' fresh':'')+(((ticket.cancels&&ticket.cancels.length)||(ticket.cx&&Object.keys(ticket.cx).length))?' has-cancel':'');
- const body=document.createElement('div');fill(body,ticket);
+ const body=document.createElement('div');let nn=fill(body,ticket);
+ for(const e of extras){nn=fill(body,e,false,{append:true,start:nn+1});if((e.cancels&&e.cancels.length)||(e.cx&&Object.keys(e.cx).length))node.classList.add('has-cancel');}
  const actions=document.createElement('div');actions.className='actions';
  const doneBtn=document.createElement('button');doneBtn.type='button';
  doneBtn.textContent=ticket.done?'되돌리기':'✓ 완료';if(!ticket.done)doneBtn.className='ok';
@@ -576,11 +588,14 @@ function render(){
  const emptyP=text=>Object.assign(document.createElement('p'),{className:'empty',textContent:text});
  // 화면에는 먼저 들어온 8건(2줄)만 보이고, 나머지는 '대기'로 두었다가 앞 주문이 완료되면 올라옵니다.
  // 세로로 긴 카드 5장을 한 줄로 보여 주고(좁은 화면은 3장), 나머지는 '대기'로 둡니다.
- const cols=innerWidth<900?3:5,SHOW=cols,shown=pending.slice(0,SHOW),used=shown.length,cut=shown.length;
- const queued=pending.slice(cut);
+// 같은 테이블(같은 손님)의 추가 주문은 첫 주문 카드 아래에 이어 붙입니다(첫 주문이 아직 조리 중일 때).
+ const groups=[],gmap=new Map();
+ for(const t of pending){const k=t.table+'|'+(t.sub==='B'?'B':'')+'|'+(t.seat||'');let g=gmap.get(k);if(!g){g={t0:t,rest:[]};gmap.set(k,g);groups.push(g);}else g.rest.push(t);}
+ const cols=innerWidth<900?3:5,SHOW=cols,shown=groups.slice(0,SHOW),used=shown.length,cut=shown.length;
+ const queued=groups.slice(cut).map(g=>g.t0);
  {const pe=el('pending');pe.style.setProperty('grid-template-columns','repeat('+cols+',minmax(0,1fr))','important');pe.style.setProperty('grid-template-rows','minmax(0,1fr)','important');}
- el('pendingCount').textContent=pending.length?'('+pending.length+')':'';
- el('pending').replaceChildren(...(shown.length?shown.map(t=>card(t,freshIds.has(t.id))):[emptyP('조리할 주문이 없습니다.')]));
+ el('pendingCount').textContent=groups.length?'('+groups.length+')':'';
+ el('pending').replaceChildren(...(shown.length?shown.map(g=>card(g.t0,freshIds.has(g.t0.id)||g.rest.some(t=>freshIds.has(t.id)),g.rest)):[emptyP('조리할 주문이 없습니다.')]));
  {const q=el('queue');q.hidden=!queued.length;q.replaceChildren();if(queued.length){
   const lab=document.createElement('strong');lab.textContent='⏳ 대기';q.append(lab);
   for(const t of queued){const c=document.createElement('span');c.className='qchip'+(t.table>9?' togo':'');c.textContent=t.table>9?'🥡 TOGO'+(t.togo&&t.togo.no?' #'+t.togo.no:''):t.table+(t.sub||'번')+' 테이블';q.append(c);}
