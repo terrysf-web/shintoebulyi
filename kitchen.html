@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211214646"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211215130"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -282,7 +282,10 @@ function setItemDone(ticket,item,done){
 // 주방에서는 메뉴 이름의 띄어쓰기를 없애 짧게 보여 줍니다(예: 김치 돌솥 → 김치돌솥). 옵션(' · 소')은 그대로 둡니다.
 // 아래 SHORT 표에 '원래이름(띄어쓰기 없이)': '줄인이름'을 적으면 주방 화면에서 줄인 이름으로 나옵니다.
 const SHORT={
- // 예) '소고기순두부':'소순두',
+ '돌솥비빔밥':'돌솥','콩나물돌솥':'콩.돌','김치돌솥':'김.돌','해물돌솥':'해.돌',
+ '순두부찌개':'순두부','해물순두부':'해.순','소고기순두부':'소.순',
+ '돼지불고기':'돼.불','고등어구이':'고등어','오징어볶음':'오징어','오징어볶음사리':'오.사',
+ '곱창양볶음':'곱.양','오징어떡볶이':'오.떡','매운불고기·오징어':'매불.오','프라이드치킨':'양.통',
 };
 const dn=ko=>{
  const t=String(ko),i=t.indexOf(' · ');
