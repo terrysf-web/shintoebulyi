@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211225046"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211225619"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -179,6 +179,7 @@ body.flashalert{animation:alertflash .7s ease-in-out 5}@keyframes alertflash{50%
 #pending .t-who{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #pending .t-time{flex:none}
 #pending .t-info .t-time{font-size:.78em}
+.sopts{display:grid;gap:8px}.sopts.row{grid-template-columns:repeat(3,1fr)}.sopt{min-height:54px;font-size:18px;font-weight:700;border-radius:12px;border:2px solid #b4bfcd;background:#f4f6f9;color:#1d2433}.sopt.on{background:#12803f;border-color:#0b5b2c;color:#fff}
 </style>
 <header><strong>주방 주문 <span id="pendingCount"></span></strong><div class="hbtns"><span id="status">연결 중…</span>
 <label><input type="checkbox" id="auto"> 새 주문 자동 인쇄</label>
@@ -192,6 +193,7 @@ body.flashalert{animation:alertflash .7s ease-in-out 5}@keyframes alertflash{50%
 </main>
 <dialog id="doneTDlg" class="listdlg"><h2>🍽 테이블 조리 완료</h2><div id="doneT" class="tfloor"></div><p class="hint" style="margin:8px 0">테이블을 누르면 지난 주문서를 볼 수 있습니다.</p><div class="actions"><button type="button" class="ok" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
 <dialog id="doneGDlg" class="listdlg"><h2>🥡 TOGO 조리 완료</h2><div id="doneG" class="dwrap"></div><div class="actions" style="margin-top:10px"><button type="button" class="ok" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
+<dialog id="soundDlg" class="listdlg"><h2>🔔 알림 소리</h2><p class="hint" style="margin:4px 0">누르면 소리가 나오고 바로 선택됩니다.</p><div id="soundOpts" class="sopts"></div><h3 style="margin:12px 0 4px">크기</h3><div id="soundVols" class="sopts row"></div><div class="actions" style="margin-top:12px"><button type="button" class="ok" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
 <dialog id="diagDlg"><h2>연결 진단</h2><pre id="diagText" style="white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace"></pre><div style="display:flex;gap:8px"><button type="button" id="diagRefresh">새로 보기</button><button type="button" id="diagReconnect">연결 새로 맺기</button><button type="button" id="diagReset">다시 시작</button><button type="button" id="diagClose">닫기</button></div></dialog>
 <dialog id="doneDlg"><div class="card done" id="doneBody"></div><div class="actions" style="display:flex;gap:8px;margin-top:12px"><button type="button" id="doneUndo">되돌리기</button><button type="button" id="doneClose" class="ok">닫기</button></div></dialog>
 <div id="printArea"></div>
@@ -426,17 +428,42 @@ function flashScreen(){
  document.body.classList.remove('flashalert');void document.body.offsetWidth;document.body.classList.add('flashalert');
  setTimeout(()=>document.body.classList.remove('flashalert'),3500);
 }
+// ---- 알림 소리 종류·크기(이 기기에 저장) ----
+const SOUNDS=[['ding','딩동 (기본)'],['bell','종소리'],['beep','삐삐삐 (시끄러운 주방용)'],['ring','띠링'],['phone','따르릉']];
+const VOLS=[['mid','보통',0.55],['high','크게',0.85],['max','최대',1.0]];
+let soundKind='ding',soundVol='high';
+try{const k=localStorage.getItem('stby-k-sound'),v=localStorage.getItem('stby-k-vol');if(SOUNDS.some(x=>x[0]===k))soundKind=k;if(VOLS.some(x=>x[0]===v))soundVol=v;}catch{}
+function beepAt(t,freq,dur,vol,type){
+ const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=freq;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(0.02,vol*0.45),t+0.01);g.gain.setValueAtTime(Math.max(0.02,vol*0.45),t+dur-0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function playKind(kind,vol){
+ const t0=audio.currentTime+0.05;
+ if(kind==='bell'){for(let i=0;i<3;i++)chime(t0+i*1.0,784,vol);}
+ else if(kind==='beep'){for(let g=0;g<2;g++)for(let i=0;i<4;i++)beepAt(t0+g*1.6+i*0.28,1100,0.18,vol,'square');}
+ else if(kind==='ring'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>chime(t0+i*0.16,f,vol));[523.25,659.25,783.99,1046.5].forEach((f,i)=>chime(t0+1.4+i*0.16,f,vol));}
+ else if(kind==='phone'){for(let r=0;r<2;r++)for(let i=0;i<8;i++)beepAt(t0+r*1.8+i*0.1,i%2?620:480,0.095,vol,'triangle');}
+ else{for(let round=0;round<2;round++){chime(t0+round*2.2,659.25,vol);chime(t0+round*2.2+0.6,523.25,vol);}}   // 딩동
+}
+const volOf=()=>(VOLS.find(x=>x[0]===soundVol)||VOLS[1])[2];
 function alarm(){
  if(!soundReady()){flashScreen();return;}
- try{
-  const t0=audio.currentTime+0.05;
-  for(let round=0;round<2;round++){
-   chime(t0+round*2.2,659.25,0.9);       // 딩 (미)
-   chime(t0+round*2.2+0.6,523.25,0.9);   // 동 (도)
-  }
- }catch{}
+ try{playKind(soundKind,volOf());}catch{}
 }
-el('sound').onclick=async()=>{await unlockSound();alarm();};
+function renderSoundDlg(){
+ const box=el('soundOpts');box.replaceChildren(...SOUNDS.map(([k,name])=>{
+  const b=document.createElement('button');b.type='button';b.className='sopt'+(k===soundKind?' on':'');b.textContent=(k===soundKind?'✓ ':'')+name+'  ▶';
+  b.onclick=()=>{soundKind=k;try{localStorage.setItem('stby-k-sound',k);}catch{}renderSoundDlg();alarm();};return b;}));
+ const vb=el('soundVols');vb.replaceChildren(...VOLS.map(([k,name])=>{
+  const b=document.createElement('button');b.type='button';b.className='sopt'+(k===soundVol?' on':'');b.textContent=(k===soundVol?'✓ ':'')+name;
+  b.onclick=()=>{soundVol=k;try{localStorage.setItem('stby-k-vol',k);}catch{}renderSoundDlg();alarm();};return b;}));
+}
+el('sound').onclick=async()=>{
+ // 소리가 꺼져 있으면 먼저 켜고, 켜져 있으면 소리 선택 창을 엽니다.
+ if(!soundReady()){await unlockSound();alarm();return;}
+ renderSoundDlg();el('soundDlg').showModal();
+};
 function setDone(ticket,done){
  const next={...ticket,done,doneAt:done?new Date().toISOString():null};
  if(!done)next.cd={};   // 되돌리면 메뉴별 완료 표시도 처음 상태로
