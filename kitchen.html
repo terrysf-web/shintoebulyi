@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211214447"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211214614"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -279,6 +279,8 @@ function setItemDone(ticket,item,done){
  if(el('doneDlg').open&&doneTicket&&doneTicket.id===ticket.id){doneTicket=next;fill(el('doneBody'),next);}
  kwrite({tickets:{[ticket.id]:JSON.stringify(next)}}).catch(()=>status('저장 실패 · 다시 눌러 주세요',true));
 }
+// 주방에서는 메뉴 이름의 띄어쓰기를 없애 짧게 보여 줍니다(예: 김치 돌솥 → 김치돌솥). 옵션(' · 소')은 그대로 둡니다.
+const dn=ko=>{const i=String(ko).indexOf(' · ');return i<0?String(ko).replace(/\s+/g,''):String(ko).slice(0,i).replace(/\s+/g,'')+String(ko).slice(i);};
 function fill(container,ticket,plain){
  container.replaceChildren();
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
@@ -293,7 +295,7 @@ function fill(container,ticket,plain){
   const cx=(ticket.cx&&ticket.cx[item.ko])||0;
   const gone=cx>=item.qty;
   // 번호. 메뉴이름 (2개 이상이면 x2) 형식으로 보여 줍니다.
-  const row=add(itemNo+'. '+item.ko+(item.qty>1?' x'+item.qty:'')+(item.total>item.qty?' (총 '+item.total+')':''),gone?'t-item t-cancel':'t-item');
+  const row=add(itemNo+'. '+dn(item.ko)+(item.qty>1?' x'+item.qty:'')+(item.total>item.qty?' (총 '+item.total+')':''),gone?'t-item t-cancel':'t-item');
   if(cx>0){const tag=document.createElement('span');tag.className='t-cxtag';tag.textContent=gone?'취소':'일부 취소 '+cx;row.append(' ',tag);}
   if(!plain&&!gone){
    // 요리별 완료 버튼은 없습니다. 주문서 아래 큰 '완료' 버튼으로 한 번에 끝냅니다. (카운터에서 '나감'을 누른 줄은 완료 표시만 보입니다)
@@ -316,7 +318,7 @@ function fill(container,ticket,plain){
   if(extra.length){
    const rule2=document.createElement('p');rule2.className='t-rule';container.append(rule2);
    for(const c of extra){
-    const row=add(c.qty+' × '+c.ko,'t-item t-cancel');
+    const row=add(c.qty+' × '+dn(c.ko),'t-item t-cancel');
     const tag=document.createElement('span');tag.className='t-cxtag';tag.textContent='취소';row.append(' ',tag);
    }
   }
