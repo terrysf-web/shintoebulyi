@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211210141"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211210437"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -700,6 +700,16 @@ el('loginForm').onsubmit=async event=>{
 };
 el('gateRetry').onclick=()=>start();
 el('gateReload').onclick=()=>freshReload();
+// 앱(홈 화면)으로 열었을 때는 실수로 로그아웃되지 않게 로그아웃 버튼을 숨기고,
+// 꼭 필요하면 제목 '주방 주문'을 3초 동안 길게 눌러서 나타나게 합니다.
+const STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}catch{return false;}})();
+if(STANDALONE){
+ el('logout').hidden=true;
+ const title=document.querySelector('header strong');let hold=null;
+ const start=()=>{hold=setTimeout(()=>{el('logout').hidden=false;setTimeout(()=>{el('logout').hidden=true;},15000);},3000);};
+ const stop=()=>{clearTimeout(hold);hold=null;};
+ if(title){title.addEventListener('touchstart',start,{passive:true});title.addEventListener('touchend',stop);title.addEventListener('touchcancel',stop);title.addEventListener('mousedown',start);title.addEventListener('mouseup',stop);title.addEventListener('mouseleave',stop);}
+}
 el('logout').onclick=()=>{if(adapter)adapter.signOut();};
 (function(){
  // 주방 화면은 새 버전이 나오면 알림 없이 스스로 새로고침합니다. (주문서는 서버에 있으므로 사라지지 않습니다.)
