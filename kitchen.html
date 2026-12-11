@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211215757"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211220002"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -171,6 +171,8 @@ body.flashalert{animation:alertflash .7s ease-in-out 5}@keyframes alertflash{50%
 #sound.soundoff{animation:soundblink 1.1s ease-in-out infinite}@keyframes soundblink{50%{background:#ff8a3d;color:#fff}}
 #pending .t-info,dialog .t-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-time{font-size:.78em;color:#667085;font-weight:600;letter-spacing:.01em}
+#pending .t-head{white-space:nowrap}
+#pending .t-flag{margin-left:8px;vertical-align:middle}
 </style>
 <header><strong>주방 주문 <span id="pendingCount"></span></strong><div class="hbtns"><span id="status">연결 중…</span>
 <label><input type="checkbox" id="auto"> 새 주문 자동 인쇄</label>
@@ -300,7 +302,7 @@ function fill(container,ticket,plain){
  const add=(text,cls)=>{const p=document.createElement('p');p.className=cls||'';p.textContent=text;container.append(p);return p;};
  const head=add(tlabel(ticket,true),'t-head');
  if(ticket.extra){const tag=document.createElement('span');tag.className='extra';tag.textContent='추가 주문';head.append(' ',tag);}
- if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent=(ticket.memoAt&&Date.now()-ticket.memoAt<15*60000)?'✏ 수정됨':'⚠ 요청';head.append(' ',f);}
+ if(ticket.items.some(it=>it.memo)){const f=document.createElement('span');f.className='t-flag';f.textContent=(ticket.memoAt&&Date.now()-ticket.memoAt<15*60000)?'수정됨':'요청';head.append(' ',f);}
  // 시간은 빼고 '3명.Joan'처럼 한 줄로만 보여 줍니다(TOGO는 픽업 시간만 덧붙임).
  {
   const info=add([ticket.party?ticket.party+'명':'',ticket.staff||''].filter(Boolean).join('.')+(ticket.togo&&ticket.togo.pickup?' ⏰ '+fmtPickup(ticket.togo.pickup):''),'t-sub t-info');
