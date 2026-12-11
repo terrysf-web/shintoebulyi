@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211220935"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261211221316"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -173,12 +173,12 @@ body.flashalert{animation:alertflash .7s ease-in-out 5}@keyframes alertflash{50%
 .t-time{font-size:.78em;color:#667085;font-weight:600;letter-spacing:.01em}
 #pending .t-head{white-space:nowrap}
 #pending .t-flag{margin-left:8px;vertical-align:middle}
-/* 인원·주문자 줄은 테이블 이름과 같은 크기로(카드마다 크기가 다르게 보이지 않게) */
-#pending .t-info{font-size:calc(23px*var(--s))!important;font-weight:700;color:#1d2433}
-#pending .t-info .t-time{font-size:.6em;font-weight:600;color:#667085}
+/* 손님 명수(한글)가 이름(영문)보다 커 보이지 않게 크기를 맞춥니다 */
+#pending .t-info .t-n{font-size:.9em}
 #pending .t-info{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 #pending .t-who{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #pending .t-time{flex:none}
+#pending .t-info .t-time{font-size:.78em}
 </style>
 <header><strong>주방 주문 <span id="pendingCount"></span></strong><div class="hbtns"><span id="status">연결 중…</span>
 <label><input type="checkbox" id="auto"> 새 주문 자동 인쇄</label>
@@ -321,7 +321,9 @@ function fill(container,ticket,plain,opts){
  {
   const who=[ticket.party?ticket.party+'명':'',ticket.staff||''].filter(Boolean).join('.')+(ticket.togo&&ticket.togo.pickup?' ⏰ '+fmtPickup(ticket.togo.pickup):'');
   const info=add('','t-sub t-info');
-  const wh=document.createElement('span');wh.className='t-who';wh.textContent=who;
+  const wh=document.createElement('span');wh.className='t-who';
+  if(ticket.party){const n=document.createElement('span');n.className='t-n';n.textContent=ticket.party+'명';wh.append(n);if(ticket.staff)wh.append('.'+ticket.staff+(ticket.togo&&ticket.togo.pickup?' ⏰ '+fmtPickup(ticket.togo.pickup):''));else if(ticket.togo&&ticket.togo.pickup)wh.append(' ⏰ '+fmtPickup(ticket.togo.pickup));}
+  else wh.textContent=who;
   // 주문 시간은 작게 '7:00PM' 형식으로 뒤에 붙입니다.
   const tm=document.createElement('span');tm.className='t-time';
   tm.textContent=new Date(ticket.time).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s+/g,'');
