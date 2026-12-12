@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212010317"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212013226"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -214,6 +214,8 @@ html:not(.order-mode) #orderBar #barDock .qt.togo{min-height:56px!important;padd
 #gcBody .gc-done{min-height:60px;font-size:24px}
 #gcBody .gc-list{min-height:120px}
 }
+#gcBody .gc-staff{align-self:flex-end;min-height:34px;padding:0 12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;color:#98a2b3;font-size:13px}
+@media(max-width:700px){#gcBody{padding:10px 12px}#gcBody .gc-tips{grid-template-columns:repeat(3,1fr)}#gcBody .gc-tip{min-height:54px;font-size:20px}#gcBody .gc-item{font-size:17px}}
 </style>
 <style id="theme">
 @media(max-width:640px){
@@ -1592,7 +1594,7 @@ el('pay').onclick=()=>{
  paymentDue=total;paymentSub=sub;
  el('paidAmount').value=(total/100).toFixed(2);
  buildTipButtons();
- if(guestTip&&guestTip.slot===activeTable&&guestTip.sub===paymentSub&&guestTip.cents>0){setTip(guestTip.cents);}
+ {const g=guestTips.get(activeTable);if(g&&g.sub===paymentSub&&g.cents>0)setTip(g.cents);}
  updatePaymentUi();
  el('paymentTitle').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+(togos[activeTable]?.name?' · '+togos[activeTable].name:'')+' 결제':slotLabel(activeTable)+' 결제';
  {
@@ -1714,7 +1716,7 @@ el('paymentForm').onsubmit=event=>{
  if(togoBefore){record.togo=togoBefore.name||'TOGO';if(togoBefore.no)record.togoNo=togoBefore.no;}
  if(method==='현금'){record.received=received;record.change=change;}
  paidOrders.push(record);
- orders[activeTable]=new Map();parties[activeTable]=0;servers[activeTable]='';opened[activeTable]='';cancels[activeTable]=[];
+ orders[activeTable]=new Map();parties[activeTable]=0;servers[activeTable]='';opened[activeTable]='';cancels[activeTable]=[];guestTips.delete(activeTable);
  // TOGO는 결제 후에도 '픽업 대기'로 남깁니다(픽업 완료를 누르면 사라짐).
  togos[activeTable]=togoBefore?{...togoBefore,paid:true,paidAmt:amount,since:openedAt||''}:null;
  if(!saveOrders()){
@@ -1977,19 +1979,21 @@ function checkRecord(){
  return r;
 }
 el('checkBtn').onclick=()=>{
- if(ORDER_MODE||!orders[activeTable].size)return;
+ if(!orders[activeTable].size)return;
  openReceipt(checkRecord(),false);
 };
 // ---- 손님용 화면: 패드를 돌려서 손님이 직접 합계를 보고 팁을 고릅니다 ----
-let guestTip=null;   // 손님이 고른 팁(결제 창을 열 때 미리 채워 줍니다)
+const guestTips=new Map();   // 테이블(칸)별로 손님이 고른 팁 {sub,cents,pct}. 결제 창을 열 때 미리 채워 줍니다
 function openGuestCheck(){
- if(ORDER_MODE||!orders[activeTable].size)return;
+ if(!orders[activeTable].size)return;
  const rec=checkRecord(),slot=activeTable,sub=recordSub(rec),grat=recordGrat(rec),tax=recordTax(rec);
- let tip=0,pct=0,custom=false;
+ let tip=0,pct=0,custom=false,guestChose=false;
+ {const prev=guestTips.get(slot);if(prev&&prev.sub===sub){tip=prev.cents;pct=prev.pct;guestChose=true;if(pct<0)custom=true;}}
  const box=el('gcBody');
  const draw=()=>{
   box.replaceChildren();
   const add=(tag,cls,text,parent=box)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.append(n);return n;};
+  const cl=add('button','gc-staff','Close (staff)');cl.type='button';cl.onclick=()=>el('guestCheckDlg').close();
   add('h2','gc-shop','Shin Toe Bul Yi');
   add('p','gc-sub',(rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:'')+(rec.togo&&rec.togo!=='TOGO'?' · '+rec.togo:''):'Table '+rec.table+(rec.sub||''))+' · Your check');
   const list=add('div','gc-list');
@@ -2024,13 +2028,11 @@ function openGuestCheck(){
   }
   const done=add('button','gc-done','Done');done.type='button';
   done.onclick=()=>{
-   guestTip=grat?null:{slot,sub,cents:tip};
+   if(grat||!guestChose&&!tip)guestTips.delete(slot);else guestTips.set(slot,{sub,cents:tip,pct});
    el('guestCheckDlg').close();
-   if(!grat&&tip>0)el('payNotice').textContent='손님이 고른 팁 '+money(tip)+(pct>0?' ('+pct+'%)':'')+' — 결제 완료를 누르면 미리 채워집니다.';
+   if(!grat&&(tip>0||guestChose)){const m='손님이 고른 팁 '+money(tip)+(pct>0?' ('+pct+'%)':'')+(ORDER_MODE?' — 카운터에 알려 주세요.':' — 결제 완료를 누르면 미리 채워집니다.');(ORDER_MODE?el('kitchenNotice'):el('payNotice')).textContent=m;}
   };
  };
- let guestChose=false;
- guestTip=null;
  draw();
  el('guestCheckDlg').showModal();
 }
