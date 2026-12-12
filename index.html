@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212063841"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212064304"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -166,14 +166,16 @@ html:not(.order-mode) #orderBar #barDock .qt.togo{min-height:56px!important;padd
 #rcSendDlg.guest{width:min(640px,94vw);padding:22px;margin:10px auto auto}
 #rcSendDlg.guest form{display:flex;flex-direction:column}
 #rcSendDlg.guest .hint.stf{order:20}
-#rcSendDlg.guest #rcSendErr{order:6}#rcSendDlg.guest #rcDomains{order:5}#rcSendDlg.guest #rcSendOk{order:7}#rcSendDlg.guest #rcSendCancel{order:8}
+#rcSendDlg.guest #rcSendErr{order:6}#rcSendDlg.guest #rcDomains{order:5}#rcSendDlg.guest #rcSendOk{order:7}#rcSendDlg.guest #rcSendPdf{order:8;margin-top:10px}#rcSendDlg.guest #rcSendCancel{order:9;margin-top:10px}
+#rcSendDlg.guest #rcSendOk,#rcSendDlg.guest #rcSendPdf{min-height:64px!important;font-size:22px}
+#rcSendPdf{background:#fff!important;color:#193b30!important;border:2px solid #193b30!important}
 #rcSendDlg.guest h2{font-size:28px;margin:0 0 4px;line-height:1.2}
 #rcSendDlg.guest .gsub{font-size:17px;color:#475467;margin:0 0 14px}
 #rcSendDlg.guest #rcSendInput{width:100%;font-size:30px!important;padding:14px 16px;min-height:68px;border:2px solid #193b30;border-radius:12px}
 #rcSendDlg.guest label>span{display:none}
 #rcSendDlg.guest .hint.stf{font-size:12px;color:#98a2b3;margin-top:16px}
 #rcSendDlg.guest #rcSendErr{font-size:18px;font-weight:700;min-height:24px}
-#rcSendDlg.guest #rcSendOk{min-height:72px!important;font-size:26px;width:100%;margin-top:6px}
+#rcSendDlg.guest #rcSendOk,#rcSendDlg.guest #rcSendPdf{min-height:72px!important;font-size:24px;width:100%;margin-top:6px}
 #rcSendDlg.guest #rcSendCancel{min-height:52px;font-size:18px;width:100%;margin-top:8px}
 .rcdom{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .rcdom[hidden]{display:none}
@@ -705,7 +707,7 @@ html:not(.order-mode) .oh-tools{display:none}
 <div id="rcDomains" class="rcdom" hidden></div>
 <p class="hint">영수증 내용이 담긴 새 메시지가 열립니다. 보내기는 직접 눌러야 하고, 입력한 주소·번호는 저장하지 않습니다.</p>
 <p id="rcSendErr" class="hint" style="color:#b42318"></p>
-<button type="submit" class="ok" id="rcSendOk" style="min-height:52px;font-weight:800">열기</button> <button type="button" id="rcSendCancel">취소</button> <button type="button" id="rcSendText" hidden>글로 보내기 (PDF 없이)</button></form></dialog>
+<button type="submit" class="ok" id="rcSendOk" style="min-height:52px;font-weight:800"></button> <button type="button" class="ok" id="rcSendPdf" style="min-height:52px;font-weight:800"></button> <button type="button" id="rcSendCancel">취소</button></form></dialog>
 <dialog id="checkAllDlg" class="option" aria-labelledby="caTitle"><h2 id="caTitle">🖨 계산서 여러 장 인쇄</h2><p class="hint">인쇄할 테이블을 고르세요. 테이블마다 한 장씩 나옵니다.</p><div id="caList" class="ca-list"></div><div class="tools"><button type="button" id="caAll">전체 선택</button><button type="button" id="caPrint" class="ok">🖨 인쇄</button><button type="button" id="caEpson" class="ok" hidden>🧾 프린터로 인쇄</button><button type="button" id="caClose">닫기</button></div></dialog>
 <dialog id="receiptDlg" class="option" aria-label="영수증"><div id="receiptBody" class="receipt"></div>
 <div class="tools"><button type="button" id="rcMail">✉ 이메일</button><button type="button" id="rcSms">💬 문자</button><button type="button" id="rcPdf">📄 PDF 저장</button><button type="button" id="rcPrint">🖨 인쇄</button><button type="button" id="rcEpson" hidden>🧾 프린터 인쇄</button><button type="button" id="rcBack">← 목록</button><button type="button" id="rcClose">닫기</button></div></dialog>
@@ -1774,7 +1776,6 @@ function openSendDlg(mode,rec){
  sendMode=mode;sendRec=rec;
  // 손님이 누르는 순간 바로 공유 창을 열 수 있도록 PDF를 미리 만들어 둡니다(누른 뒤 기다리면 브라우저가 공유를 막습니다).
  sendFile=null;try{sendFile=receiptPdfFile(rec);}catch{}
- el('rcSendText').hidden=true;
  const dlg=el('rcSendDlg'),mail=mode==='mail';
  dlg.classList.toggle('guest',mail);
  el('rcSendTitle').textContent=mail?(rec&&rec.check?'Where should we send your check?':'Where should we send your receipt?'):'💬 영수증 문자로 보내기';
@@ -1786,11 +1787,12 @@ function openSendDlg(mode,rec){
  if(!gs){gs=document.createElement('p');gs.className='gsub';el('rcSendTitle').after(gs);}
  gs.hidden=!mail;gs.textContent='Type your email, or tap your email provider below.';
  const hint=dlg.querySelector('.hint');hint.classList.toggle('stf',mail);
- hint.textContent=mail?'직원 안내: 입력하면 영수증 PDF(프린터와 같은 크기)를 보낼 공유 창이 열립니다. 메일을 고르고 받는 사람 칸에 붙여넣으세요(주소를 복사해 둡니다). 직접 보내기를 눌러야 발송되며, 주소는 저장하지 않습니다.':'입력하면 영수증 PDF를 보낼 공유 창이 열립니다. 메시지를 고르고 받는 사람 칸에 붙여넣으세요(번호를 복사해 둡니다). 직접 보내기를 눌러야 발송되며, 번호는 저장하지 않습니다.';
+ hint.textContent=mail?'직원 안내: [바로 보내기]는 받는 사람이 채워진 메일 작성 창에 영수증 내용을 글로 넣어 줍니다. [PDF]는 공유 창에서 Mail을 고르고 받는 사람 칸에 붙여넣어야 합니다(주소를 복사해 둡니다). 보내기는 직접 눌러야 하며 주소는 저장하지 않습니다.':'[바로 보내기]는 번호가 채워진 문자 창에 영수증 내용을 글로 넣어 줍니다(링크 없음). [PDF]는 공유 창에서 Messages를 고르고 받는 사람 칸에 붙여넣어야 합니다(번호를 복사해 둡니다). 보내기는 직접 눌러야 하며 번호는 저장하지 않습니다.';
  const dom=el('rcDomains');dom.hidden=!mail;dom.replaceChildren();
  if(mail)GUEST_DOMAINS.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent='@'+d;
   b.onclick=()=>{const v=inp.value.trim(),at=v.indexOf('@');inp.value=(at>=0?v.slice(0,at):v)+'@'+d;el('rcSendErr').textContent='';inp.focus();};dom.append(b);});
- el('rcSendOk').textContent=mail?(rec&&rec.check?'Send my check':'Send my receipt'):'열기';
+ el('rcSendOk').textContent=mail?'📝 Send in an email message':'📝 바로 보내기 (글)';
+ el('rcSendPdf').textContent=mail?'📄 Send as a PDF':'📄 PDF로 보내기';
  el('rcSendCancel').textContent=mail?'Cancel':'취소';
  el('rcSendErr').textContent='';dlg.showModal();inp.focus();
 }
@@ -1817,27 +1819,29 @@ function sendAsText(){
  }
  el('rcSendDlg').close();
 }
-el('rcSendForm').onsubmit=ev=>{
- ev.preventDefault();
+function sendAddr(){
  const v=el('rcSendInput').value.trim(),err=el('rcSendErr');
  err.textContent='';
- let addr;
  if(sendMode==='mail'){
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.textContent='Please check your email address. 이메일 주소를 확인하세요.';return;}
-  addr=v.toLowerCase();
- }else{
-  addr=v.replace(/[^\d+]/g,'');
-  if(addr.replace(/\D/g,'').length<10){err.textContent='전화번호를 확인하세요(지역번호 포함 10자리).';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.textContent='Please check your email address. 이메일 주소를 확인하세요.';return null;}
+  return v.toLowerCase();
  }
+ const d=v.replace(/[^\d+]/g,'');
+ if(d.replace(/\D/g,'').length<10){err.textContent='전화번호를 확인하세요(지역번호 포함 10자리).';return null;}
+ return d;
+}
+// 📝 바로 보내기: 받는 사람이 채워진 작성 창에 영수증 내용을 글로 넣습니다(Enter 키도 이 버튼).
+el('rcSendForm').onsubmit=ev=>{ev.preventDefault();if(sendAddr())sendAsText();};
+// 📄 PDF로 보내기: 공유 창을 엽니다(받는 사람은 공유 창에서 붙여넣기).
+el('rcSendPdf').onclick=()=>{
+ const addr=sendAddr();if(!addr)return;
+ const err=el('rcSendErr');
  sharePdfTo(sendRec,addr,sendMode).then(r=>{
   if(r==='shared'){el('rcSendDlg').close();return;}
-  if(r==='cancel')return;   // 공유 창을 닫았으면 그대로 두고 다시 누를 수 있게 합니다
-  if(r==='unsupported'){sendAsText();return;}   // 이 기기는 파일 공유가 안 되므로 글로 보냅니다
-  err.textContent='공유 창을 열지 못했습니다. 한 번 더 누르세요. (계속 안 되면 아래 \'글로 보내기\')';
-  el('rcSendText').hidden=false;
+  if(r==='cancel')return;
+  err.textContent=r==='unsupported'?'이 기기는 PDF 공유를 지원하지 않습니다. 📝 바로 보내기를 눌러 주세요. (PDF sharing is not supported on this device.)':'공유 창을 열지 못했습니다. 한 번 더 누르거나 📝 바로 보내기를 눌러 주세요.';
  });
 };
-el('rcSendText').onclick=sendAsText;
 function renderReceipt(box,rec){
  box.replaceChildren();
  const add=(text,cls)=>{const p=document.createElement('p');p.className='rc '+(cls||'');p.textContent=text;box.append(p);return p;};
