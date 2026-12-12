@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212010001"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212010317"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -181,6 +181,39 @@ html:not(.order-mode) #orderBar #barDock .qt.togo{min-height:56px!important;padd
 .rcdom button:active{background:#e6efe9;border-color:#193b30}
 #checkBtn{width:100%;min-height:52px;margin-bottom:8px;border:2px solid #193b30;background:#fff;color:#193b30;border-radius:12px;font-size:18px;font-weight:800}
 #checkBtn:disabled{opacity:.45}
+/* 손님용 화면(전체 화면, 영어) */
+#guestCheckDlg{width:100vw;height:100vh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#f7f8fa}
+#guestCheckDlg::backdrop{background:#f7f8fa}
+#gcBody{max-width:760px;height:100%;margin:0 auto;padding:22px 24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;color:#1d2433}
+#gcBody .gc-shop{font-size:30px;margin:0;text-align:center;color:#193b30}
+#gcBody .gc-sub{margin:0;text-align:center;font-size:20px;color:#667085}
+#gcBody .gc-list{flex:1 1 auto;min-height:60px;overflow:auto;background:#fff;border:1px solid #d0d5dd;border-radius:14px;padding:8px 16px}
+#gcBody .gc-item{display:flex;justify-content:space-between;gap:12px;font-size:22px;padding:7px 0;border-bottom:1px solid #eef0f3}
+#gcBody .gc-memo{display:block;color:#667085;font-size:16px;margin:-4px 0 6px}
+#gcBody .gc-tot{background:#fff;border:1px solid #d0d5dd;border-radius:14px;padding:8px 16px}
+#gcBody .gc-row{display:flex;justify-content:space-between;font-size:22px;padding:3px 0}
+#gcBody .gc-row.big{font-size:32px;font-weight:800;border-top:2px solid #193b30;margin-top:4px;padding-top:6px}
+#gcBody .gc-q{margin:4px 0 0;font-size:24px;font-weight:800;text-align:center}
+#gcBody .gc-note{margin:6px 0;font-size:20px;text-align:center;color:#475467}
+#gcBody .gc-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#gcBody .gc-tip{min-height:78px;border:2px solid #cfd6df;border-radius:14px;background:#fff;font-size:26px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#193b30}
+#gcBody .gc-tip em{font-style:normal;font-size:20px;font-weight:600;color:#475467}
+#gcBody .gc-tip.on{background:#193b30;color:#fff;border-color:#193b30}#gcBody .gc-tip.on em{color:#d1e7dd}
+#gcBody .gc-custom{display:flex;align-items:center;gap:8px;font-size:32px;justify-content:center}
+#gcBody .gc-custom input{font-size:34px;width:200px;padding:10px 14px;border:2px solid #193b30;border-radius:12px;text-align:right}
+#gcBody .gc-final{display:flex;justify-content:space-between;font-size:30px;font-weight:800;color:#193b30;padding:4px 6px}
+#gcBody .gc-done{min-height:72px;border:0;border-radius:16px;background:#0b63ff;color:#fff;font-size:28px;font-weight:800}
+@media(max-height:830px){
+#gcBody{padding:12px 20px;gap:7px}
+#gcBody .gc-shop{font-size:24px}#gcBody .gc-sub{font-size:17px}
+#gcBody .gc-item{font-size:19px;padding:4px 0}
+#gcBody .gc-row{font-size:19px;padding:1px 0}#gcBody .gc-row.big{font-size:26px}
+#gcBody .gc-q{font-size:21px;margin:0}
+#gcBody .gc-tips{gap:8px}#gcBody .gc-tip{min-height:58px;font-size:22px}#gcBody .gc-tip em{font-size:17px}
+#gcBody .gc-final{font-size:25px;padding:0 6px}
+#gcBody .gc-done{min-height:60px;font-size:24px}
+#gcBody .gc-list{min-height:120px}
+}
 </style>
 <style id="theme">
 @media(max-width:640px){
@@ -613,7 +646,7 @@ html:not(.order-mode) .oh-tools{display:none}
 <div class="sum" id="gratRow"><span id="gratLabel">자동 팁</span><span id="gratuity"></span></div>
 <div class="sum" id="taxRow"><span id="taxLabel"></span><span id="tax"></span></div>
 <div class="total"><span>예상 합계 (세금 포함)</span><strong id="total" aria-live="polite"></strong></div>
-<button type="button" id="checkBtn" class="checkbtn">🧾 계산서 (손님 확인용)</button><button type="button" id="pay" class="pay">결제 완료</button><p id="payNotice" class="hint" role="status"></p><p id="tipLaterRow" hidden><button type="button" id="tipLater">💵 방금 결제한 테이블 팁 입력</button></p></div></aside></main>
+<button type="button" id="guestViewBtn" class="checkbtn">📲 손님용 화면 (팁 선택)</button><button type="button" id="checkBtn" class="checkbtn">🧾 계산서 (인쇄·PDF·이메일)</button><button type="button" id="pay" class="pay">결제 완료</button><p id="payNotice" class="hint" role="status"></p><p id="tipLaterRow" hidden><button type="button" id="tipLater">💵 방금 결제한 테이블 팁 입력</button></p></div></aside></main>
 <dialog id="colorDlg" class="option"><h2 id="colorTitle"></h2><div id="colorGrid"></div><form method="dialog"><button>닫기</button></form></dialog>
 <dialog id="options" class="option"><h2 id="optionName"></h2><div id="choices"></div><form method="dialog"><button>닫기</button></form></dialog>
 <dialog id="settingsDlg" class="option" aria-labelledby="settingsTitle"><form id="settingsForm"><h2 id="settingsTitle">설정</h2>
@@ -704,6 +737,7 @@ html:not(.order-mode) .oh-tools{display:none}
 <p class="hint">영수증 내용이 담긴 새 메시지가 열립니다. 보내기는 직접 눌러야 하고, 입력한 주소·번호는 저장하지 않습니다.</p>
 <p id="rcSendErr" class="hint" style="color:#b42318"></p>
 <button type="submit" class="ok" id="rcSendOk" style="min-height:52px;font-weight:800">열기</button> <button type="button" id="rcSendCancel">취소</button></form></dialog>
+<dialog id="guestCheckDlg" aria-label="Guest check"><div id="gcBody"></div></dialog>
 <dialog id="receiptDlg" class="option" aria-label="영수증"><div id="receiptBody" class="receipt"></div>
 <div class="tools"><button type="button" id="rcMail">✉ 이메일</button><button type="button" id="rcSms">💬 문자</button><button type="button" id="rcPdf">📄 PDF 저장</button><button type="button" id="rcPrint">🖨 인쇄</button><button type="button" id="rcBack">← 목록</button><button type="button" id="rcClose">닫기</button></div></dialog>
 <dialog id="diagDlg" class="option"><h2>동기화 진단</h2><pre id="diagText" style="white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;margin:8px 0"></pre><div class="tools"><button type="button" id="diagRefresh">새로 보기</button><button type="button" id="diagReconnect">연결 새로 맺기</button><button type="button" id="diagReset">보내지 못한 대기열 비우기</button><button type="button" id="diagClose">닫기</button></div><p class="hint">전송이 계속 멈춰 있을 때만 쓰세요. 서버에 있는 주문과 이 화면의 기록은 그대로이고, 이 기기에 쌓인 보내기 대기열만 비우고 앱을 다시 엽니다.</p></dialog>
@@ -1468,7 +1502,7 @@ function renderCart(){
  el('taxLabel').textContent='세금 '+settings.taxRate+'%';
  el('tax').textContent=money(tax);
  el('total').textContent=money(total);
- el('clear').disabled=!cart.size&&!party;el('pay').disabled=!cart.size;el('checkBtn').disabled=!cart.size;
+ el('clear').disabled=!cart.size&&!party;el('pay').disabled=!cart.size;el('checkBtn').disabled=!cart.size;el('guestViewBtn').disabled=!cart.size;
  document.documentElement.classList.toggle('cart-empty',!cart.size);
 
  {const pending=[...cart.values()].reduce((sum,line)=>sum+pendingOf(line),0);
@@ -1558,6 +1592,7 @@ el('pay').onclick=()=>{
  paymentDue=total;paymentSub=sub;
  el('paidAmount').value=(total/100).toFixed(2);
  buildTipButtons();
+ if(guestTip&&guestTip.slot===activeTable&&guestTip.sub===paymentSub&&guestTip.cents>0){setTip(guestTip.cents);}
  updatePaymentUi();
  el('paymentTitle').textContent=isTogo(activeTable)?'🥡 '+slotLabel(activeTable)+(togos[activeTable]?.name?' · '+togos[activeTable].name:'')+' 결제':slotLabel(activeTable)+' 결제';
  {
@@ -1945,6 +1980,61 @@ el('checkBtn').onclick=()=>{
  if(ORDER_MODE||!orders[activeTable].size)return;
  openReceipt(checkRecord(),false);
 };
+// ---- 손님용 화면: 패드를 돌려서 손님이 직접 합계를 보고 팁을 고릅니다 ----
+let guestTip=null;   // 손님이 고른 팁(결제 창을 열 때 미리 채워 줍니다)
+function openGuestCheck(){
+ if(ORDER_MODE||!orders[activeTable].size)return;
+ const rec=checkRecord(),slot=activeTable,sub=recordSub(rec),grat=recordGrat(rec),tax=recordTax(rec);
+ let tip=0,pct=0,custom=false;
+ const box=el('gcBody');
+ const draw=()=>{
+  box.replaceChildren();
+  const add=(tag,cls,text,parent=box)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent.append(n);return n;};
+  add('h2','gc-shop','Shin Toe Bul Yi');
+  add('p','gc-sub',(rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo?' #'+rec.togoNo:'')+(rec.togo&&rec.togo!=='TOGO'?' · '+rec.togo:''):'Table '+rec.table+(rec.sub||''))+' · Your check');
+  const list=add('div','gc-list');
+  for(const [key,line] of rec.items){
+   const r=add('div','gc-item',null,list);
+   add('span','',(line.en||lineKo(key,line))+(line.quantity>1?' × '+line.quantity:''),r);
+   add('b','',money(line.price*line.quantity),r);
+   if(line.memo)add('small','gc-memo','Note: '+line.memo,list);
+  }
+  const tot=add('div','gc-tot');
+  const row=(l,v,big)=>{const r=add('div','gc-row'+(big?' big':''),null,tot);add('span','',l,r);add('b','',v,r);};
+  row('Subtotal',money(sub));
+  if(grat)row('Gratuity (18%)',money(grat));
+  row('Tax',money(tax));
+  row('Total',money(rec.amount),true);
+  if(grat){
+   add('p','gc-note','Gratuity is included for parties of 6 or more. Thank you!');
+  }else{
+   add('p','gc-q','Would you like to add a tip?');
+   const tb=add('div','gc-tips');
+   const mk=(label,sub2,on,fn)=>{const b=add('button','gc-tip'+(on?' on':''),null,tb);b.type='button';add('span','',label,b);if(sub2)add('em','',sub2,b);b.onclick=fn;return b;};
+   [15,18,20,25].forEach(pc=>mk(pc+'%',money(Math.round(sub*pc/100)),!custom&&pct===pc,()=>{pct=pc;tip=Math.round(sub*pc/100);custom=false;draw();}));
+   mk('No tip','',!custom&&pct===0&&tip===0&&guestChose,()=>{pct=0;tip=0;custom=false;guestChose=true;draw();});
+   mk('Other','',custom,()=>{custom=true;pct=-1;draw();});
+   if(custom){
+    const cr=add('div','gc-custom');add('span','','$',cr);
+    const inp=add('input','',null,cr);inp.type='text';inp.inputMode='decimal';inp.autocomplete='off';inp.placeholder='0.00';inp.value=tip?(tip/100).toFixed(2):'';
+    inp.oninput=()=>{const v=Math.round(Number(inp.value.replace(/[^\d.]/g,''))*100);tip=Number.isFinite(v)&&v>0&&v<100000?v:0;const t=box.querySelector('.gc-final b');if(t)t.textContent=money(rec.amount+tip);};
+    setTimeout(()=>inp.focus(),0);
+   }
+   const fin=add('div','gc-final');add('span','','Total with tip',fin);add('b','',money(rec.amount+tip),fin);
+  }
+  const done=add('button','gc-done','Done');done.type='button';
+  done.onclick=()=>{
+   guestTip=grat?null:{slot,sub,cents:tip};
+   el('guestCheckDlg').close();
+   if(!grat&&tip>0)el('payNotice').textContent='손님이 고른 팁 '+money(tip)+(pct>0?' ('+pct+'%)':'')+' — 결제 완료를 누르면 미리 채워집니다.';
+  };
+ };
+ let guestChose=false;
+ guestTip=null;
+ draw();
+ el('guestCheckDlg').showModal();
+}
+el('guestViewBtn').onclick=openGuestCheck;
 function openReceiptList(){
  const today=bizDay(new Date().toISOString());
  const rows=paidOrders.filter(r=>recordDay(r)===today).slice().reverse().slice(0,60);
