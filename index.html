@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212064812"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212065109"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -1787,7 +1787,7 @@ function openSendDlg(mode,rec){
  if(!gs){gs=document.createElement('p');gs.className='gsub';el('rcSendTitle').after(gs);}
  gs.hidden=!mail;gs.textContent='Type your email, or tap your email provider below.';
  const hint=dlg.querySelector('.hint');hint.classList.toggle('stf',mail);
- hint.textContent=mail?'직원 안내: [바로 보내기]는 받는 사람이 채워진 메일 작성 창에 영수증 내용을 글로 넣어 줍니다. [PDF]는 공유 창에서 Mail을 고르고 받는 사람 칸에 붙여넣어야 합니다(주소를 복사해 둡니다). 보내기는 직접 눌러야 하며 주소는 저장하지 않습니다.':'[바로 보내기]는 번호가 채워진 문자 창에 영수증 내용을 글로 넣어 줍니다(링크 없음). [PDF]는 공유 창에서 Messages를 고르고 받는 사람 칸에 붙여넣어야 합니다(번호를 복사해 둡니다). 보내기는 직접 눌러야 하며 번호는 저장하지 않습니다.';
+ hint.textContent=mail?'직원 안내: [글]은 받는 사람이 채워진 메일 작성 창에 영수증 내용을 넣어 줍니다. [PDF]는 주소를 입력하지 않아도 바로 공유 창이 열리고, 거기서 Mail 등을 고르고 받는 사람을 정하세요. 주소는 저장하지 않습니다.':'[글]은 번호가 채워진 문자 창에 영수증 내용을 넣어 줍니다(링크 없음). [PDF]는 번호를 입력하지 않아도 바로 공유 창이 열리고, 거기서 Messages를 고르고 받는 사람을 정하세요. 번호는 저장하지 않습니다.';
  const dom=el('rcDomains');dom.hidden=!mail;dom.replaceChildren();
  if(mail)GUEST_DOMAINS.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent='@'+d;
   b.onclick=()=>{const v=inp.value.trim(),at=v.indexOf('@');inp.value=(at>=0?v.slice(0,at):v)+'@'+d;el('rcSendErr').textContent='';inp.focus();};dom.append(b);});
@@ -1804,7 +1804,7 @@ function sharePdfTo(rec,addr,kind){
  const file=sendFile;
  if(!(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})))return Promise.resolve('unsupported');
  // 주의: 눌린 직후(await 없이) share를 호출해야 합니다. 주소 복사는 기다리지 않고 같이 시작합니다.
- try{const c=navigator.clipboard&&navigator.clipboard.writeText(addr);if(c&&c.catch)c.catch(()=>{});}catch{}
+ try{const c=addr&&navigator.clipboard&&navigator.clipboard.writeText(addr);if(c&&c.catch)c.catch(()=>{});}catch{}
  return navigator.share({files:[file],title:(rec&&rec.check?'Your check':'Your receipt')+' - Shin Toe Bul Yi'})
   .then(()=>'shared',e=>(e&&e.name==='AbortError')?'cancel':'error');
 }
@@ -1836,8 +1836,10 @@ function sendAddr(){
 el('rcSendForm').onsubmit=ev=>{ev.preventDefault();if(sendAddr())sendAsText();};
 // 📄 PDF로 보내기: 공유 창을 엽니다(받는 사람은 공유 창에서 붙여넣기).
 el('rcSendPdf').onclick=()=>{
- const addr=sendAddr();if(!addr)return;
- const err=el('rcSendErr');
+ // PDF는 번호·주소를 입력하지 않아도 됩니다. 공유 창에서 받는 사람을 고르면 됩니다(입력했다면 복사만 해 둡니다).
+ const err=el('rcSendErr');err.textContent='';
+ const typed=el('rcSendInput').value.trim();
+ const addr=typed?(sendMode==='mail'?typed.toLowerCase():typed.replace(/[^\d+]/g,'')):'';
  sharePdfTo(sendRec,addr,sendMode).then(r=>{
   if(r==='shared'){el('rcSendDlg').close();return;}
   if(r==='cancel')return;
