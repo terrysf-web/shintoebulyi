@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212065345"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212175152"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -411,7 +411,9 @@ function onFirstGesture(){
  });
 }
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>document.addEventListener(ev,onFirstGesture,true));
-setInterval(refreshSound,2000);
+// 크롬이 이 사이트의 소리를 자동 허용한 기기(주방 랩탑)에서는 화면을 누르지 않아도 켜지도록 시작할 때와 주기적으로 시도합니다.
+unlockSound();
+setInterval(()=>{if(!soundReady())unlockSound();else refreshSound();},2000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&audio){audio.resume().catch(()=>{});refreshSound();}});
 // 현관 초인종 같은 "딩동" 소리 (부드럽게 울렸다가 사라지는 종소리)
 function chime(start,freq,volume){
