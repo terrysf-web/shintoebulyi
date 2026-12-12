@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212053144"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212060056"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -1782,7 +1782,7 @@ function openSendDlg(mode,rec){
  if(!gs){gs=document.createElement('p');gs.className='gsub';el('rcSendTitle').after(gs);}
  gs.hidden=!mail;gs.textContent='Type your email, or tap your email provider below.';
  const hint=dlg.querySelector('.hint');hint.classList.toggle('stf',mail);
- hint.textContent=mail?'직원 안내: 손님이 입력하면 영수증이 담긴 메일 작성 창이 열립니다. 메일 앱에서 보내기를 직접 눌러야 발송되며, 입력한 주소는 저장하지 않습니다.':'영수증 내용이 담긴 새 메시지가 열립니다. 보내기는 직접 눌러야 하고, 입력한 주소·번호는 저장하지 않습니다.';
+ hint.textContent=mail?'직원 안내: 입력하면 영수증 PDF(프린터와 같은 크기)를 보낼 공유 창이 열립니다. 메일을 고르고 받는 사람 칸에 붙여넣으세요(주소를 복사해 둡니다). 직접 보내기를 눌러야 발송되며, 주소는 저장하지 않습니다.':'입력하면 영수증 PDF를 보낼 공유 창이 열립니다. 메시지를 고르고 받는 사람 칸에 붙여넣으세요(번호를 복사해 둡니다). 직접 보내기를 눌러야 발송되며, 번호는 저장하지 않습니다.';
  const dom=el('rcDomains');dom.hidden=!mail;dom.replaceChildren();
  if(mail)GUEST_DOMAINS.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent='@'+d;
   b.onclick=()=>{const v=inp.value.trim(),at=v.indexOf('@');inp.value=(at>=0?v.slice(0,at):v)+'@'+d;el('rcSendErr').textContent='';inp.focus();};dom.append(b);});
@@ -1792,15 +1792,27 @@ function openSendDlg(mode,rec){
 }
 function openLinkSafe(url){const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.append(a);a.click();a.remove();}
 el('rcSendCancel').onclick=()=>el('rcSendDlg').close();
-el('rcSendForm').onsubmit=ev=>{
+// 이메일·문자에는 프린터로 나오는 영수증과 같은 크기의 PDF를 첨부합니다(공유 창 → 메일/메시지).
+async function sharePdfTo(rec,addr,kind){
+ let file;try{file=receiptPdfFile(rec);}catch{return false;}
+ if(!(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share))return false;
+ try{await navigator.clipboard.writeText(addr);}catch{}   // 받는 사람 칸에 붙여넣을 수 있게 복사해 둡니다
+ try{
+  await navigator.share({files:[file],title:(rec&&rec.check?'Your check':'Your receipt')+' - Shin Toe Bul Yi',text:kind==='mail'?'Thank you! 감사합니다':''});
+  return true;
+ }catch(e){return !!(e&&e.name==='AbortError');}   // 취소해도 다시 문자 링크를 열지 않습니다
+}
+el('rcSendForm').onsubmit=async ev=>{
  ev.preventDefault();
  const v=el('rcSendInput').value.trim(),text=receiptText(sendRec);
  if(sendMode==='mail'){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){el('rcSendErr').textContent='Please check your email address. 이메일 주소를 확인하세요.';return;}
+  if(await sharePdfTo(sendRec,v.toLowerCase(),'mail')){el('rcSendDlg').close();return;}
   openLinkSafe('mailto:'+encodeURIComponent(v.toLowerCase())+'?subject='+encodeURIComponent((sendRec&&sendRec.check?'Your check':'Your receipt')+' - Shin Toe Bul Yi')+'&body='+encodeURIComponent(text));
  }else{
   const digits=v.replace(/[^\d+]/g,'');
   if(digits.replace(/\D/g,'').length<10){el('rcSendErr').textContent='전화번호를 확인하세요(지역번호 포함 10자리).';return;}
+  if(await sharePdfTo(sendRec,digits,'sms')){el('rcSendDlg').close();return;}
   const sep=/Mac|iP/.test(navigator.platform||navigator.userAgent||'')?'&':'?';
   openLinkSafe('sms:'+digits+sep+'body='+encodeURIComponent(text));
  }
@@ -1914,11 +1926,14 @@ function pdfFromCanvas(c){
  const out=new Uint8Array(pos);let o=0;for(const u of parts){out.set(u,o);o+=u.length;}
  return out;
 }
-async function saveReceiptPdf(rec){
+function receiptPdfFile(rec){
  const bytes=pdfFromCanvas(receiptCanvas(rec));
  const d=new Date(rec.time);
  const name=(rec.check?'check-':'receipt-')+(rec.table>TABLE_COUNT?'TOGO'+(rec.togoNo||''):'table'+rec.table+(rec.sub||''))+'-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'.pdf';
- const file=new File([bytes],name,{type:'application/pdf'});
+ return new File([bytes],name,{type:'application/pdf'});
+}
+async function saveReceiptPdf(rec){
+ const file=receiptPdfFile(rec),name=file.name;
  // 아이패드에서는 공유 창이 열려 '파일에 저장'을 고를 수 있습니다.
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return 'shared';}}catch(e){if(e&&e.name==='AbortError')return 'cancel';}
  const url=URL.createObjectURL(file);
