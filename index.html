@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212003214"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212005706"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -162,6 +162,23 @@ html:not(.order-mode) #orderBar #barDock .qt .tgsvg{display:block}
 #orderBar .tgbox b{font-size:25px;font-weight:900;transform:translateY(-32%);-webkit-text-stroke:.6px #fff;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 3px #fff,0 0 2px #fff}
 html:not(.order-mode) #orderBar #barDock .qt.togo{min-height:56px!important;padding:2px 14px!important}
 #orderBar .tgbox b{font-size:22px;letter-spacing:-.04em}
+/* 손님이 직접 이메일을 입력하는 화면: 크고 영어 안내, 자주 쓰는 주소 버튼 */
+#rcSendDlg.guest{width:min(640px,94vw);padding:22px;margin:10px auto auto}
+#rcSendDlg.guest form{display:flex;flex-direction:column}
+#rcSendDlg.guest .hint.stf{order:20}
+#rcSendDlg.guest #rcSendErr{order:6}#rcSendDlg.guest #rcDomains{order:5}#rcSendDlg.guest #rcSendOk{order:7}#rcSendDlg.guest #rcSendCancel{order:8}
+#rcSendDlg.guest h2{font-size:28px;margin:0 0 4px;line-height:1.2}
+#rcSendDlg.guest .gsub{font-size:17px;color:#475467;margin:0 0 14px}
+#rcSendDlg.guest #rcSendInput{width:100%;font-size:30px!important;padding:14px 16px;min-height:68px;border:2px solid #193b30;border-radius:12px}
+#rcSendDlg.guest label>span{display:none}
+#rcSendDlg.guest .hint.stf{font-size:12px;color:#98a2b3;margin-top:16px}
+#rcSendDlg.guest #rcSendErr{font-size:18px;font-weight:700;min-height:24px}
+#rcSendDlg.guest #rcSendOk{min-height:72px!important;font-size:26px;width:100%;margin-top:6px}
+#rcSendDlg.guest #rcSendCancel{min-height:52px;font-size:18px;width:100%;margin-top:8px}
+.rcdom{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.rcdom[hidden]{display:none}
+.rcdom button{min-height:56px;padding:0 18px;font-size:21px;font-weight:700;border:2px solid #cfd6df;border-radius:12px;background:#f7f8fa;color:#193b30}
+.rcdom button:active{background:#e6efe9;border-color:#193b30}
 </style>
 <style id="theme">
 @media(max-width:640px){
@@ -680,10 +697,11 @@ html:not(.order-mode) .oh-tools{display:none}
 <div id="rlList" class="pricelist"></div>
 <div class="tools"><button type="button" id="rlClose">닫기</button></div></dialog>
 <dialog id="rcSendDlg" class="option" aria-labelledby="rcSendTitle"><form id="rcSendForm"><h2 id="rcSendTitle"></h2>
-<label><span id="rcSendLabel"></span> <input id="rcSendInput" autocomplete="off" inputmode="email" style="font-size:20px"></label>
+<label><span id="rcSendLabel"></span> <input id="rcSendInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" style="font-size:20px"></label>
+<div id="rcDomains" class="rcdom" hidden></div>
 <p class="hint">영수증 내용이 담긴 새 메시지가 열립니다. 보내기는 직접 눌러야 하고, 입력한 주소·번호는 저장하지 않습니다.</p>
 <p id="rcSendErr" class="hint" style="color:#b42318"></p>
-<button type="submit" class="ok" style="min-height:52px;font-weight:800">열기</button> <button type="button" id="rcSendCancel">취소</button></form></dialog>
+<button type="submit" class="ok" id="rcSendOk" style="min-height:52px;font-weight:800">열기</button> <button type="button" id="rcSendCancel">취소</button></form></dialog>
 <dialog id="receiptDlg" class="option" aria-label="영수증"><div id="receiptBody" class="receipt"></div>
 <div class="tools"><button type="button" id="rcMail">✉ 이메일</button><button type="button" id="rcSms">💬 문자</button><button type="button" id="rcPdf">📄 PDF 저장</button><button type="button" id="rcPrint">🖨 인쇄</button><button type="button" id="rcBack">← 목록</button><button type="button" id="rcClose">닫기</button></div></dialog>
 <dialog id="diagDlg" class="option"><h2>동기화 진단</h2><pre id="diagText" style="white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;margin:8px 0"></pre><div class="tools"><button type="button" id="diagRefresh">새로 보기</button><button type="button" id="diagReconnect">연결 새로 맺기</button><button type="button" id="diagReset">보내지 못한 대기열 비우기</button><button type="button" id="diagClose">닫기</button></div><p class="hint">전송이 계속 멈춰 있을 때만 쓰세요. 서버에 있는 주문과 이 화면의 기록은 그대로이고, 이 기기에 쌓인 보내기 대기열만 비우고 앱을 다시 엽니다.</p></dialog>
@@ -1738,12 +1756,27 @@ function receiptText(rec){
  return out.join('\n');
 }
 let sendMode='mail',sendRec=null;
+const GUEST_DOMAINS=['gmail.com','yahoo.com','icloud.com','hotmail.com','outlook.com'];
 function openSendDlg(mode,rec){
  sendMode=mode;sendRec=rec;
- el('rcSendTitle').textContent=mode==='mail'?'✉ 영수증 이메일로 보내기':'💬 영수증 문자로 보내기';
- el('rcSendLabel').textContent=mode==='mail'?'받는 이메일':'받는 전화번호';
- el('rcSendInput').value='';el('rcSendInput').inputMode=mode==='mail'?'email':'tel';el('rcSendInput').placeholder=mode==='mail'?'name@example.com':'(415) 555-1234';
- el('rcSendErr').textContent='';el('rcSendDlg').showModal();el('rcSendInput').focus();
+ const dlg=el('rcSendDlg'),mail=mode==='mail';
+ dlg.classList.toggle('guest',mail);
+ el('rcSendTitle').textContent=mail?'Where should we send your receipt?':'💬 영수증 문자로 보내기';
+ el('rcSendLabel').textContent=mail?'Email':'받는 전화번호';
+ const inp=el('rcSendInput');
+ inp.value='';inp.inputMode=mail?'email':'tel';inp.placeholder=mail?'name@gmail.com':'(415) 555-1234';
+ // 손님용 안내(영어)와 직원용 안내(한글)
+ let gs=dlg.querySelector('.gsub');
+ if(!gs){gs=document.createElement('p');gs.className='gsub';el('rcSendTitle').after(gs);}
+ gs.hidden=!mail;gs.textContent='Type your email, or tap your email provider below.';
+ const hint=dlg.querySelector('.hint');hint.classList.toggle('stf',mail);
+ hint.textContent=mail?'직원 안내: 손님이 입력하면 영수증이 담긴 메일 작성 창이 열립니다. 메일 앱에서 보내기를 직접 눌러야 발송되며, 입력한 주소는 저장하지 않습니다.':'영수증 내용이 담긴 새 메시지가 열립니다. 보내기는 직접 눌러야 하고, 입력한 주소·번호는 저장하지 않습니다.';
+ const dom=el('rcDomains');dom.hidden=!mail;dom.replaceChildren();
+ if(mail)GUEST_DOMAINS.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent='@'+d;
+  b.onclick=()=>{const v=inp.value.trim(),at=v.indexOf('@');inp.value=(at>=0?v.slice(0,at):v)+'@'+d;el('rcSendErr').textContent='';inp.focus();};dom.append(b);});
+ el('rcSendOk').textContent=mail?'Send my receipt':'열기';
+ el('rcSendCancel').textContent=mail?'Cancel':'취소';
+ el('rcSendErr').textContent='';dlg.showModal();inp.focus();
 }
 function openLinkSafe(url){const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.append(a);a.click();a.remove();}
 el('rcSendCancel').onclick=()=>el('rcSendDlg').close();
@@ -1751,8 +1784,8 @@ el('rcSendForm').onsubmit=ev=>{
  ev.preventDefault();
  const v=el('rcSendInput').value.trim(),text=receiptText(sendRec);
  if(sendMode==='mail'){
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){el('rcSendErr').textContent='이메일 주소를 확인하세요.';return;}
-  openLinkSafe('mailto:'+encodeURIComponent(v)+'?subject='+encodeURIComponent('Your receipt - Shin Toe Bul Yi')+'&body='+encodeURIComponent(text));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){el('rcSendErr').textContent='Please check your email address. 이메일 주소를 확인하세요.';return;}
+  openLinkSafe('mailto:'+encodeURIComponent(v.toLowerCase())+'?subject='+encodeURIComponent('Your receipt - Shin Toe Bul Yi')+'&body='+encodeURIComponent(text));
  }else{
   const digits=v.replace(/[^\d+]/g,'');
   if(digits.replace(/\D/g,'').length<10){el('rcSendErr').textContent='전화번호를 확인하세요(지역번호 포함 10자리).';return;}
