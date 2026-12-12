@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212000137"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212001408"><title>Shin Toe Bul Yi 주방</title><link rel="manifest" href="kitchen.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 주방"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}
@@ -442,7 +442,7 @@ function beepAt(t,freq,dur,vol,type){
 }
 function playKind(kind,vol){
  const t0=audio.currentTime+0.05;
- if(kind==='cancel'){[740,520,740,520].forEach((f,i)=>beepAt(t0+i*0.2,f,i===3?0.3:0.16,vol,'sawtooth'));return;}   // 취소: 내려가는 경고음
+ if(kind==='cancel'){chime(t0,587.33,vol*0.75);chime(t0+0.32,440,vol*0.75);return;}   // 취소: 부드럽게 내려가는 두 음(낮고 짧게)
  if(kind==='edit'){chime(t0,988,vol*0.9);chime(t0+0.25,1318,vol*0.9);return;}                                      // 요청 수정: 부드러운 두 음
  if(kind==='extra'){chime(t0,880,vol);chime(t0+0.35,880,vol);return;}                                              // 추가 주문: 같은 높이 딩딩
  if(kind==='bell'){for(let i=0;i<3;i++)chime(t0+i*1.0,784,vol);}
