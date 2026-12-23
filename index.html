@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261212175152"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="build" content="20261223025902"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="신토불이 POS"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><title>Shin Toe Bul Yi POS</title>
 <style>html,body,button,a,summary,label{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 
 *{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202922;font:16px system-ui,sans-serif}header{background:#193b30;color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:20px}header span{color:#d8e7dd;font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%);gap:20px;padding:20px;max-width:1440px;margin:auto}input,button,textarea{font:inherit}input{width:100%;padding:13px;border:1px solid #aebbb0;border-radius:10px;background:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button{cursor:pointer;border:1px solid #c5cfc5;border-radius:9px;background:white;color:inherit;min-height:42px;padding:8px 12px}button:hover{background:#eaf1e9}button[aria-pressed=true]{background:#245543;color:white;border-color:#245543}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{min-height:104px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:12px}.tile strong{font-size:17px}.tile small{color:#4e6559}.tile .en{font-size:12px;color:#6a7d72}.tile .badges{font-size:12px;color:#943e21}.tile:disabled{cursor:default;opacity:.65}aside{align-self:start;position:sticky;top:12px;background:white;border:1px solid #d9ded5;border-radius:14px;padding:16px}h1,h2,p{margin:0}h2{font-size:19px}.row,.total,.bar,.sum{display:flex;justify-content:space-between;align-items:center;gap:8px}.row{padding:10px 0;border-bottom:1px solid #e2e7de;align-items:flex-start}.row .name small{display:block;color:#6a7d72;font-size:12px}.row .memo{display:block;color:#943e21;font-size:13px}.qty{display:flex;align-items:center;gap:5px}.qty button{padding:4px;width:34px}.qty .memo-btn{width:auto;padding:4px 8px;font-size:13px}.total{margin:8px 0 16px;font-size:21px}.sum{font-size:15px;padding:3px 0}.hint{font-size:13px;color:#4e6559}.empty{padding:22px 0}.option{border:0;border-radius:14px;padding:20px;max-width:90vw}.option::backdrop{background:#14271e88}.option div{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.closing{border-top:1px solid #ddd;padding-top:10px}
@@ -1737,11 +1737,11 @@ function receiptModel(rec){
  m.push({t:'rule'});
  for(const [key,line] of rec.items){
   const ko=lineKo(key,line);
-  m.push({t:'item',en:line.en||ko,ko:line.en?ko:'',qty:line.quantity,amt:money(line.price*line.quantity)});
+  m.push({t:'item',en:line.en||ko,ko:(line.en&&!rec.check)?ko:'',qty:line.quantity,amt:money(line.price*line.quantity)});
   if(line.memo)m.push({t:'memo',text:'Note: '+line.memo});
  }
  m.push({t:'rule'});
- if(rec.check)m.push({t:'sub',text:'GUEST CHECK · 계산서 (not a receipt)'});
+ if(rec.check)m.push({t:'sub',text:'GUEST CHECK (not a receipt)'});
  m.push({t:'row',l:'Subtotal',r:money(recordSub(rec))});
  if(recordGrat(rec))m.push({t:'row',l:'Gratuity (18%)',r:money(recordGrat(rec))});
  m.push({t:'row',l:'Tax',r:money(recordTax(rec))});
@@ -1757,7 +1757,7 @@ function receiptModel(rec){
  if(rec.received){m.push({t:'row',l:'Cash received',r:money(rec.received)});m.push({t:'row',l:'Change',r:money(rec.change||0)});}
  if(rec.voided)m.push({t:'void',text:'— VOIDED —'});
  m.push({t:'rule'});
- m.push({t:'foot',text:rec.check?'Please pay at the counter. 계산대에서 결제해 주세요.':'Thank you! 감사합니다'});
+ m.push({t:'foot',text:rec.check?'Please pay at the counter.':'Thank you! 감사합니다'});
  return m;
 }
 // 영수증 내용을 보통 글자(영문)로 만들어 이메일·문자로 보냅니다.
@@ -1879,23 +1879,25 @@ function renderReceipt(box,rec){
  }
 }
 // ---- 영수증 PDF (프린터 없이 저장·공유) ----
-function receiptCanvas(rec){
+function receiptCanvas(rec,opt){
+ const T=!!(opt&&opt.thermal),up=n=>T?n+3:n,KOH=T?31:28;   // 감열 프린터용: 글자를 조금 키우고 진하게
  const W=receiptMm()===58?416:576,PAD=receiptMm()===58?20:28,FONT='-apple-system,"SF Pro Text","Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
  const items=[];
  for(const it of receiptModel(rec)){
   if(it.t==='shop')items.push({t:'c',text:it.text,size:32,bold:true,h:48});
   else if(it.t==='title')items.push({t:'c',text:it.text,size:36,bold:true,h:52});
-  else if(it.t==='sub')items.push({t:'c',text:it.text,size:21,color:'#555',h:34});
-  else if(it.t==='foot')items.push({t:'c',text:it.text,size:24,color:'#333',h:40});
+  else if(it.t==='sub')items.push({t:'c',text:it.text,size:up(21),color:'#555',h:34});
+  else if(it.t==='foot')items.push({t:'c',text:it.text,size:up(24),color:'#333',h:40});
   else if(it.t==='void')items.push({t:'c',text:it.text,size:30,bold:true,color:'#b42318',h:46});
-  else if(it.t==='memo')items.push({t:'n',text:it.text,size:22,h:30});
+  else if(it.t==='memo')items.push({t:'n',text:it.text,size:up(22),h:30});
   else if(it.t==='rule')items.push({t:'r',h:26});
-  else if(it.t==='item')items.push({t:'item',en:it.en+' × '+it.qty,ko:it.ko,r:it.amt,size:26});
-  else items.push({t:'row',l:it.l,r:it.r,size:it.big?34:26,bold:!!it.big});
+  else if(it.t==='item')items.push({t:'item',en:it.en+' × '+it.qty,ko:it.ko,r:it.amt,size:up(26)});
+  else items.push({t:'row',l:it.l,r:it.r,size:up(it.big?34:26),bold:!!it.big});
  }
  const c=document.createElement('canvas');c.width=W;
  const ctx=c.getContext('2d');
- const font=(size,bold)=>(bold?'700 ':'400 ')+size+'px '+FONT;
+ const font=(size,bold)=>(bold?'700 ':(T?'600 ':'400 '))+size+'px '+FONT;
+ const col=c=>T?'#000':c;
  const wrap=(text,size,bold,maxW)=>{
   ctx.font=font(size,bold);
   const out=[];let cur='';
@@ -1916,8 +1918,8 @@ function receiptCanvas(rec){
   else if(it.t==='item'){
    ctx.font=font(it.size,true);const rw=ctx.measureText(it.r).width;
    it.lines=wrap(it.en,it.size,true,W-PAD*2-rw-24);
-   it.koLines=it.ko?wrap(it.ko,22,false,W-PAD*2-rw-24):[];
-   it.h=it.lines.length*(it.size+8)+it.koLines.length*28+8;
+   it.koLines=it.ko?wrap(it.ko,up(22),false,W-PAD*2-rw-24):[];
+   it.h=it.lines.length*(it.size+8)+it.koLines.length*KOH+8;
   }
  }
  const H=PAD*2+items.reduce((a,i)=>a+i.h,0)+10;
@@ -1925,17 +1927,17 @@ function receiptCanvas(rec){
  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.textBaseline='top';
  let y=PAD;
  for(const it of items){
-  if(it.t==='c'){ctx.font=font(it.size,it.bold);ctx.fillStyle=it.color||'#111';ctx.textAlign='center';it.lines.forEach((ln,k)=>ctx.fillText(ln,W/2,y+4+k*(it.size+10)));}
-  else if(it.t==='r'){ctx.strokeStyle='#888';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(PAD,y+12);ctx.lineTo(W-PAD,y+12);ctx.stroke();ctx.setLineDash([]);}
-  else if(it.t==='n'){ctx.font=font(it.size,false);ctx.fillStyle='#8a4b00';ctx.textAlign='left';ctx.fillText(it.text,PAD,y+2);}
+  if(it.t==='c'){ctx.font=font(it.size,it.bold);ctx.fillStyle=col(it.color||'#111');ctx.textAlign='center';it.lines.forEach((ln,k)=>ctx.fillText(ln,W/2,y+4+k*(it.size+10)));}
+  else if(it.t==='r'){ctx.strokeStyle=col('#888');ctx.lineWidth=T?2:1;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(PAD,y+12);ctx.lineTo(W-PAD,y+12);ctx.stroke();ctx.setLineDash([]);}
+  else if(it.t==='n'){ctx.font=font(it.size,false);ctx.fillStyle=col('#8a4b00');ctx.textAlign='left';ctx.fillText(it.text,PAD,y+2);}
   else if(it.t==='item'){
-   ctx.fillStyle='#111';ctx.textAlign='left';ctx.font=font(it.size,true);
+   ctx.fillStyle=col('#111');ctx.textAlign='left';ctx.font=font(it.size,true);
    it.lines.forEach((ln,k)=>ctx.fillText(ln,PAD,y+2+k*(it.size+8)));
    ctx.textAlign='right';ctx.fillText(it.r,W-PAD,y+2);
-   ctx.textAlign='left';ctx.font=font(22,false);ctx.fillStyle='#555';
-   it.koLines.forEach((ln,k)=>ctx.fillText(ln,PAD,y+4+it.lines.length*(it.size+8)+k*28));
+   ctx.textAlign='left';ctx.font=font(up(22),false);ctx.fillStyle=col('#555');
+   it.koLines.forEach((ln,k)=>ctx.fillText(ln,PAD,y+4+it.lines.length*(it.size+8)+k*KOH));
   }else{
-   ctx.font=font(it.size,it.bold);ctx.fillStyle='#111';ctx.textAlign='left';
+   ctx.font=font(it.size,it.bold);ctx.fillStyle=col('#111');ctx.textAlign='left';
    it.lines.forEach((ln,k)=>ctx.fillText(ln,PAD,y+2+k*(it.size+10)));
    ctx.textAlign='right';ctx.fillText(it.r,W-PAD,y+2);
   }
@@ -1998,7 +2000,7 @@ function canvasToEscposHex(c){
     for(let k=0;k<8;k++){
      const i=((y*w)+(bx*8+k))*4;
      const lum=img[i]*0.299+img[i+1]*0.587+img[i+2]*0.114;
-     if(lum<150&&img[i+3]>40)byte|=0x80>>k;
+     if(lum<195&&img[i+3]>40)byte|=0x80>>k;   // 글자 가장자리의 옅은 회색도 검게 찍어 또렷하게
     }
     out+=hex(byte);
    }
@@ -2010,7 +2012,7 @@ function canvasToEscposHex(c){
 async function printEpson(rec){
  const ip=epsonIp();
  if(!ip)throw new Error('Epson 프린터 주소가 없습니다. 설정에서 입력하세요.');
- const hex=canvasToEscposHex(receiptCanvas(rec));
+ const hex=canvasToEscposHex(receiptCanvas(rec,{thermal:true}));
  const xml='<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print"><command>'+hex+'</command></epos-print></s:Body></s:Envelope>';
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
  let res;
